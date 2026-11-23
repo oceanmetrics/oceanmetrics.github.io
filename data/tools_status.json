@@ -1,16 +1,16 @@
 {
  "calcofi-docs": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-16T13:33:47Z",
-  "last_commit_url": "https://github.com/CalCOFI/docs/commit/e61cb170d20813234691006e5769c2f4842ef8f1",
+  "last_commit": "2026-11-18T08:23:31Z",
+  "last_commit_url": "https://github.com/CalCOFI/docs/commit/f8bb27016e1ffb5e309edc27acad8c1cf860ab4a",
   "stars": 1
  },
  "calcofi-erddap": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-09-11T21:30:25Z",
@@ -19,16 +19,16 @@
  },
  "calcofi-io": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-16T13:32:35Z",
-  "last_commit_url": "https://github.com/CalCOFI/CalCOFI.github.io/commit/c064e7d09717f28235070a2582be162c44e53a1b",
+  "last_commit": "2026-11-20T13:15:57Z",
+  "last_commit_url": "https://github.com/CalCOFI/CalCOFI.github.io/commit/406f5619b2400613d28362b2fcb9aa7af6330ea2",
   "stars": 0
  },
  "calcofi-stac": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-09-05T17:14:40Z",
@@ -37,26 +37,26 @@
  },
  "calcofi-workflows": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T17:33:17Z",
-  "last_commit_url": "https://github.com/CalCOFI/workflows/commit/32bedce7578157517561f4d6c35a48209743d10f",
+  "last_commit": "2026-11-19T19:05:38Z",
+  "last_commit_url": "https://github.com/CalCOFI/workflows/commit/d0238bc04d3f942a84577b157fc7cfb566ab0ae1",
   "stars": 0
  },
  "calcofi4db": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T09:45:38Z",
-  "last_commit_url": "https://github.com/CalCOFI/calcofi4db/commit/95d62b49cbf20cd31919be4c2db193ea5dfe8f3d",
+  "last_commit": "2026-11-16T19:56:50Z",
+  "last_commit_url": "https://github.com/CalCOFI/calcofi4db/commit/3261a98f01cfee6588d9099a6653fab3a4a94965",
   "stars": 0,
-  "version": "4.39.0"
+  "version": "4.41.0"
  },
  "calcofi4py": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-13T01:28:31Z",
@@ -66,26 +66,26 @@
  },
  "calcofi4r": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T09:45:41Z",
-  "last_commit_url": "https://github.com/CalCOFI/calcofi4r/commit/0d144c5f7b7e9beb03cb101a28a0a46322ff366b",
+  "last_commit": "2026-11-18T13:42:20Z",
+  "last_commit_url": "https://github.com/CalCOFI/calcofi4r/commit/514886a726828ece49428dab275426a6c21b60c2",
   "stars": 0,
-  "version": "1.34.0"
+  "version": "1.35.0"
  },
  "ctd-transects": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T17:25:10Z",
-  "last_commit_url": "https://github.com/CalCOFI/ctd-transects/commit/759cb882ca53edd6f5b0ae3e21b619493f6da666",
+  "last_commit": "2026-11-19T03:51:49Z",
+  "last_commit_url": "https://github.com/CalCOFI/ctd-transects/commit/085c5870463a7c512b7960da589213c194bf2bb9",
   "stars": 0
  },
  "ctd-viz": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-08-25T14:39:05Z",
@@ -94,16 +94,16 @@
  },
  "db-query": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T15:59:08Z",
-  "last_commit_url": "https://github.com/CalCOFI/db-query/commit/ca06d8b3214781ec2579342dd7bc3d13cfec4f7b",
+  "last_commit": "2026-11-19T03:31:27Z",
+  "last_commit_url": "https://github.com/CalCOFI/db-query/commit/1fb42024b7a1b8011e9806e5cd9b137306a79b0e",
   "stars": 0
  },
  "db-schema": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-11T23:01:03Z",
@@ -112,7 +112,7 @@
  },
  "erddap-places": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-01T19:36:07Z",
@@ -121,16 +121,16 @@
  },
  "explore": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-13T21:11:20Z",
-  "last_commit_url": "https://github.com/CalCOFI/explore/commit/ab97598406e955d0e733a8179cb7cdbb3fdc671a",
+  "last_commit": "2026-11-19T19:11:04Z",
+  "last_commit_url": "https://github.com/CalCOFI/explore/commit/0498cc095a6cebafcfaef87ca02defcb911dd9d6",
   "stars": 0
  },
  "extractr": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-06-29T19:30:53Z",
@@ -140,7 +140,7 @@
  },
  "marine-sdms": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-06-23T11:18:23Z",
@@ -149,16 +149,16 @@
  },
  "marinebon-org": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-13T15:42:21Z",
-  "last_commit_url": "https://github.com/marinebon/marinebon.github.io/commit/5e09f474ae3472e5aa2d9cad984e561ca2f2f75f",
+  "last_commit": "2026-11-23T15:20:55Z",
+  "last_commit_url": "https://github.com/marinebon/marinebon.github.io/commit/4525bdc43b50866e425e4bd1e45f44af69ae6200",
   "stars": 1
  },
  "marinebon-ui": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-10-12T08:40:00Z",
@@ -168,7 +168,7 @@
  },
  "marinesensitivity-org": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-12T15:30:59Z",
@@ -177,7 +177,7 @@
  },
  "msens": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-12T15:34:06Z",
@@ -187,7 +187,7 @@
  },
  "msens-atlas": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-12T14:34:16Z",
@@ -197,7 +197,7 @@
  },
  "msens-docs": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-12T15:42:17Z",
@@ -206,7 +206,7 @@
  },
  "msens-query": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-13T15:35:21Z",
@@ -215,7 +215,7 @@
  },
  "msens-stac": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-07T12:46:36Z",
@@ -224,7 +224,7 @@
  },
  "msens-stac-api": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-07-31T16:46:44Z",
@@ -233,7 +233,7 @@
  },
  "msens-workflows": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-13T15:35:21Z",
@@ -242,7 +242,7 @@
  },
  "obis-hex": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-10-24T14:22:20Z",
@@ -251,7 +251,7 @@
  },
  "obisindicators": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-01T19:36:05Z",
@@ -261,7 +261,7 @@
  },
  "om-atlas": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-13T16:45:27Z",
@@ -271,7 +271,7 @@
  },
  "om-erddap": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-10-07T17:18:43Z",
@@ -280,7 +280,7 @@
  },
  "om-workflows": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-10-23T19:14:00Z",
@@ -289,7 +289,7 @@
  },
  "places": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-11-12T23:42:55Z",
@@ -298,7 +298,7 @@
  },
  "pollutants": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-10-07T05:37:24Z",
@@ -307,7 +307,7 @@
  },
  "seascaper": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2024-11-11T19:28:52Z",
@@ -317,7 +317,7 @@
  },
  "stac-sdm": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
   "last_commit": "2026-06-23T23:06:56Z",
@@ -327,11 +327,11 @@
  },
  "station-explorer": {
   "archived": false,
-  "checked": "2026-11-16T15:37:08Z",
+  "checked": "2026-11-23T17:58:29Z",
   "default_branch": "main",
   "http": 200,
-  "last_commit": "2026-11-14T17:24:11Z",
-  "last_commit_url": "https://github.com/CalCOFI/db-viz-station/commit/35d9b24893968ec72baef9e801c7309879468e7c",
+  "last_commit": "2026-11-19T03:51:03Z",
+  "last_commit_url": "https://github.com/CalCOFI/db-viz-station/commit/5b3cceb19b8f9d1b05ddc728ca87a946628ae40f",
   "stars": 0
  }
 }
