@@ -26,6 +26,7 @@ export const SKIP = [
   { re: /^scripts\/fixtures\//,        why: 'test fixtures, read only by the tests' },
   { re: /^(README|PLAN|PRODUCT|DESIGN)\.md$/, why: 'repository docs (history of the storage move), not served' },
   { re: /^package-lock\.json$/,        why: 'the lockfile: registry tarball urls and integrity hashes only' },
+  { re: /^scripts\/check-no-s3\.mjs$/, why: 'this file: its comments and reasons describe what the pattern matches' },
 ]
 /** tracked paths that may name the bucket although they run or are served: none. add { re, why } only with a reason. */
 export const ALLOW = []
