@@ -6,9 +6,10 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  buildCounts, countCollections, countIndicators, countLayers, coveragePlaces, dirReader, entryPlace, feedEntries,
-  main, unxml, KEYS,
+  buildCounts, countCollections, countIndicators, countLayers, countsHost, coveragePlaces, dirReader, entryPlace,
+  feedEntries, main, unxml, KEYS,
 } from './counts.mjs'
+import { S3_PATH_STYLE, S3_VIRTUAL_HOST } from '@oceanmetrics/catalog/storage'
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), 'fixtures', 'counts')
 const fix = async k => readFile(join(FIX, k), 'utf8')
@@ -69,7 +70,7 @@ test('feedEntries: the newest five, newest day first, feed order within a day', 
 })
 
 test('buildCounts: every number from the fixture bucket, coverage read with hyparquet', async () => {
-  const host = 'https://s3.us-east-1.amazonaws.com/oceanmetrics.io-public'
+  const host = 'https://storage.oceanmetrics.io'
   const c = await buildCounts(dirReader(FIX), { host, now: new Date('2026-10-23T15:00:00Z') })
   assert.equal(c.generated, '2026-10-23T15:00:00.000Z')
   assert.deepEqual(c.places, { layers: 3, places: 381, updated: '2026-10-22T20:04:04Z' })
@@ -93,4 +94,14 @@ test('main: writes the file from --src; an unreadable source keeps the last good
   await writeFile(out, '{"last":"good"}\n')
   assert.equal(await main(['--src', join(dir, 'missing'), '--out', out]), 0)
   assert.equal(await readFile(out, 'utf8'), '{"last":"good"}\n')
+})
+
+test('countsHost: the storage host by default, a setting is followed, the retired S3 bucket never is', () => {
+  const storage = 'https://storage.oceanmetrics.io'
+  assert.deepEqual(countsHost(undefined), { host: storage, refused: false })
+  assert.deepEqual(countsHost(''), { host: storage, refused: false })
+  assert.deepEqual(countsHost('storage'), { host: storage, refused: false })
+  assert.deepEqual(countsHost('http://localhost:8787'), { host: 'http://localhost:8787', refused: false })
+  for (const s3 of ['s3', 's3-virtual', 'S3_PATH_STYLE', 'S3_VIRTUAL_HOST', S3_PATH_STYLE, S3_VIRTUAL_HOST, `${S3_PATH_STYLE}/`])
+    assert.deepEqual(countsHost(s3), { host: storage, refused: true }, s3)
 })

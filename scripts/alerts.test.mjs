@@ -58,16 +58,16 @@ test('feedFile and feedHref follow the catalog naming, with the unsafe character
   assert.equal(feedFile('place', 'NMS:CINMS'), 'place=NMS:CINMS.xml')
   assert.equal(feedFile('coll', 'places'), 'coll=places.xml')
   assert.equal(feedFile('place', 'a b/c'), 'place=a_b_c.xml')
-  assert.equal(feedHref('place', 'NMS:CINMS'), 'https://s3.us-east-1.amazonaws.com/oceanmetrics.io-public/indicators/feeds/place=NMS:CINMS.xml')
-  assert.equal(feedHref('place', 'NMS:CINMS', FEEDS.target), 'https://storage.oceanmetrics.io/indicators/feeds/place=NMS:CINMS.xml')
+  assert.equal(feedHref('place', 'NMS:CINMS'), 'https://storage.oceanmetrics.io/indicators/feeds/place=NMS:CINMS.xml')
+  assert.equal(feedHref('place', 'NMS:CINMS', 'http://localhost:8787/indicators/feeds/'), 'http://localhost:8787/indicators/feeds/place=NMS:CINMS.xml')
 })
 
 test('feedForSelection: a place, all sanctuaries, a collection from the report, else the index', () => {
-  assert.equal(feedForSelection({ place: 'NMS:CINMS' }).href, FEEDS.today + 'place=NMS:CINMS.xml')
-  assert.equal(feedForSelection({}).href, FEEDS.today + 'coll=places.xml')
-  assert.equal(feedForSelection({ params: { pi: 'coll:mr_eez' } }).href, FEEDS.today + 'coll=mr_eez.xml')
-  assert.equal(feedForSelection({ params: { pi: 'coll:places', px: 'NMS:X' } }).href, FEEDS.today + 'index.json')
-  assert.equal(feedForSelection({ params: { pi: '*', ii: 'cat:sst' } }).href, FEEDS.today + 'index.json')
+  assert.equal(feedForSelection({ place: 'NMS:CINMS' }).href, FEEDS + 'place=NMS:CINMS.xml')
+  assert.equal(feedForSelection({}).href, FEEDS + 'coll=places.xml')
+  assert.equal(feedForSelection({ params: { pi: 'coll:mr_eez' } }).href, FEEDS + 'coll=mr_eez.xml')
+  assert.equal(feedForSelection({ params: { pi: 'coll:places', px: 'NMS:X' } }).href, FEEDS + 'index.json')
+  assert.equal(feedForSelection({ params: { pi: '*', ii: 'cat:sst' } }).href, FEEDS + 'index.json')
 })
 
 test('buildSubscribeBody: all sanctuaries is the places collection', () => {

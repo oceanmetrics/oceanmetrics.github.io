@@ -6,7 +6,8 @@
 //   node scripts/counts.mjs [--out data/counts.json] [--src <dir>]
 //
 // the host is chosen by @oceanmetrics/catalog/storage, the one rule the apps use: OM_STORAGE, else the package
-// default (path-style S3 until the storage.oceanmetrics.io cutover). --src reads the same keys from a local folder
+// default (storage.oceanmetrics.io, the Worker over R2). a setting that names the retired S3 bucket is refused
+// (countsHost below): the bucket is being frozen and deleted. --src reads the same keys from a local folder
 // (the tests' fixtures). if any read fails the last good file is kept and the build goes on with a warning.
 //
 // the pure functions are exported for scripts/counts.test.mjs.
@@ -15,7 +16,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parquetReadObjects } from 'hyparquet'
-import { resolveStorageHost, storageUrl, STORAGE_ENV } from '@oceanmetrics/catalog/storage'
+import { DEFAULT_STORAGE_HOST, resolveStorageHost, storageUrl, S3_PATH_STYLE, S3_VIRTUAL_HOST, STORAGE_ENV } from '@oceanmetrics/catalog/storage'
 
 /** the bucket keys this script reads */
 export const KEYS = {
@@ -125,6 +126,17 @@ export async function buildCounts(read, { host = null, now = new Date() } = {}) 
   }
 }
 
+/**
+ * the host the counts are read from: the OM_STORAGE setting through the catalog's rule, except that a setting which
+ * resolves to the retired S3 bucket (`s3`, `s3-virtual`, their constant names or urls) is not followed: the package
+ * default is used and `refused` says so
+ */
+export function countsHost(setting) {
+  const host = resolveStorageHost(setting)
+  const retired = [S3_PATH_STYLE, S3_VIRTUAL_HOST].includes(host)
+  return { host: retired ? DEFAULT_STORAGE_HOST : host, refused: retired }
+}
+
 /** a reader over the storage host (fetch, 30 s each) */
 export const hostReader = host => async key => {
   const url = storageUrl(key, { host })
@@ -144,7 +156,9 @@ export async function main(argv = process.argv.slice(2)) {
   const opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null }
   const out = opt('--out') ?? 'data/counts.json'
   const src = opt('--src')
-  const host = src ? null : resolveStorageHost(process.env[STORAGE_ENV.node])
+  const picked = src ? null : countsHost(process.env[STORAGE_ENV.node])
+  const host = picked?.host ?? null
+  if (picked?.refused) console.log(`::warning title=counts::${STORAGE_ENV.node} names the retired S3 bucket: reading ${host} instead`)
   try {
     const counts = await buildCounts(src ? dirReader(src) : hostReader(host), { host })
     await writeFile(out, JSON.stringify(counts, null, 2) + '\n')

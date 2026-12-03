@@ -20,6 +20,10 @@ params:
   github: https://github.com/oceanmetrics
   cv: https://bbest.github.io/cv/
   orcid: https://orcid.org/0000-0002-2686-0784
+  # the public storage host (Cloudflare R2 behind the storage Worker): every page that links or reads a published file
+  # builds its address from this one value. static/js/alerts.js carries the same value as STORAGE_HOST (a static
+  # module cannot read a site param); scripts/storage.test.mjs fails when the two differ
+  storage: https://storage.oceanmetrics.io
   # email alerts (/alerts/): the om-alerts Worker. workers.dev until the zone is active, then https://alerts.oceanmetrics.io
   alerts_api: https://om-alerts.ben-f07.workers.dev
   # the public Turnstile site key for the subscribe form; empty = no widget is rendered (the Worker skips the check

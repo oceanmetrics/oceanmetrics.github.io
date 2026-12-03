@@ -10,10 +10,10 @@ export const KINDS = { status: 'status changes', new: 'first values', period: 'n
 export const OFFERED_KINDS = ['status', 'new']
 export const CADENCES = { daily: 'at most daily', weekly: 'weekly, Mondays' }
 export const ALL_SANCTUARIES = { pi: 'coll:places' }
-export const FEEDS = {
-  today: 'https://s3.us-east-1.amazonaws.com/oceanmetrics.io-public/indicators/feeds/',
-  target: 'https://storage.oceanmetrics.io/indicators/feeds/',
-}
+// the public storage host: the same value as hugo.yaml's params.storage and STORAGE_HOST of @oceanmetrics/catalog/storage
+// (scripts/storage.test.mjs holds the three equal). the feeds are read there and nowhere else.
+export const STORAGE_HOST = 'https://storage.oceanmetrics.io'
+export const FEEDS = `${STORAGE_HOST}/indicators/feeds/`
 
 // ---- pure functions --------------------------------------------------------------------------------------
 
@@ -48,14 +48,14 @@ export function parseQuery(search) {
 /** the feed file for a kind and id, as the catalog names it (`feedFile` of @oceanmetrics/catalog/changes) */
 export const feedFile = (kind, id) => (kind === 'all' ? 'all.xml' : `${kind}=${String(id).replace(/[^A-Za-z0-9:._-]/g, '_')}.xml`)
 
-/** the feed's address; `host` is FEEDS.today (works now) or FEEDS.target (after the storage cutover) */
-export const feedHref = (kind, id, host = FEEDS.today) => host + feedFile(kind, id)
+/** the feed's address under `host`, the feeds folder (FEEDS, on the storage host) */
+export const feedHref = (kind, id, host = FEEDS) => host + feedFile(kind, id)
 
 /**
  * the feed to point at for a choice of what is watched: a place's own feed, the places collection for "all
  * sanctuaries", else the feeds index
  */
-export function feedForSelection(sel = {}, host = FEEDS.today) {
+export function feedForSelection(sel = {}, host = FEEDS) {
   if (sel.place) return { href: feedHref('place', sel.place, host), label: `the ${sel.place} feed` }
   if (sel.params && sel.params.pi && /^coll:[A-Za-z0-9._-]+$/.test(sel.params.pi) && !sel.params.px)
     return { href: feedHref('coll', sel.params.pi.slice(5), host), label: `the ${sel.params.pi.slice(5)} feed` }
@@ -208,7 +208,7 @@ function initForm() {
   syncPlace()
 
   // place suggestions: the places that have a feed (best effort; a free id works without them)
-  fetch(FEEDS.today + 'index.json').then((r) => (r.ok ? r.json() : null)).then((ix) => {
+  fetch(FEEDS + 'index.json').then((r) => (r.ok ? r.json() : null)).then((ix) => {
     const dl = $('place-list')
     for (const f of ix?.feeds ?? []) {
       if (f.kind !== 'place') continue

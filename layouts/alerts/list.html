@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{/* /alerts/: the subscribe form (static/js/alerts.js posts to the om-alerts Worker, site param alerts_api) and the feeds.
      The turnstile widget container is output only when the site param turnstile_site_key is set. */}}
-{{ $feeds := "https://s3.us-east-1.amazonaws.com/oceanmetrics.io-public/indicators/feeds/" }}
-{{ $target := "https://storage.oceanmetrics.io/indicators/feeds/" }}
+{{/* the feeds folder on the public storage host (site param storage, hugo.yaml: the one place the host is set) */}}
+{{ $feeds := printf "%s/indicators/feeds/" (strings.TrimSuffix "/" site.Params.storage) }}
 <main data-alerts="form">
   <section class="page-header">
     <div class="page-header__inner">
@@ -89,7 +89,7 @@
           <code>all.xml</code>, <code>coll=&lt;slug&gt;.xml</code> (for example <a href="{{ $feeds }}coll=places.xml"><code>coll=places.xml</code></a>, the sanctuaries) and <code>set=&lt;id&gt;.xml</code>.
         </li>
       </ul>
-      <p class="docs-lede">A character in an id other than a letter, digit or one of <code>: . _ -</code> becomes <code>_</code> in the file name. The addresses above are the path-style S3 address, which works today. The feed list names the feeds on <code>storage.oceanmetrics.io</code> (for example <code>{{ $target }}place=NMS:CINMS.xml</code>); that host serves them after the storage cutover, and until then it redirects or does not answer, so use the S3 address now and switch when it answers.</p>
+      <p class="docs-lede">A character in an id other than a letter, digit or one of <code>: . _ -</code> becomes <code>_</code> in the file name. The feeds are served from <code>storage.oceanmetrics.io</code>, the address the feed list itself names.</p>
     </div>
   </section>
 </main>

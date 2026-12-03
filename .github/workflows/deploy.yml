@@ -69,6 +69,9 @@ jobs:
         env:
           GA_ID: ${{ vars.GA_ID }}
         run: node scripts/check-ga.mjs public --id "$GA_ID"
+      - name: Check storage
+        # no page, script or data file of the build names the retired S3 bucket (the tracked files are held by npm test)
+        run: node scripts/check-no-s3.mjs public
       - name: Check internal links
         # fails the deploy if any internal link 404s. allow known issues in scripts/linkcheck_allow.txt
         run: python3 scripts/check_links.py public

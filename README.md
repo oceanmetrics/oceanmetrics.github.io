@@ -59,7 +59,8 @@ list (the changes are on `/alerts/` and in the feeds).
 
 - **The counts are baked at build, no JavaScript.** `scripts/counts.mjs` (`npm run counts`; run by
   `deploy.yml` before `hugo`) reads the bucket through `@oceanmetrics/catalog/storage`, the one host rule the apps use
-  (`OM_STORAGE`, else the package default: path-style S3 until the storage cutover), and writes `data/counts.json`:
+  (`OM_STORAGE`, else the package default, `https://storage.oceanmetrics.io`; a setting that names the retired S3 bucket is
+  refused), and writes `data/counts.json`:
   - Places: `gazetteer/index/layers.json` rows (layers) and the sum of each row's `n` (places);
   - Indicators: `indicators/indicators.json` indicators, and the distinct `place_id`s of `indicators/coverage.parquet`
     (read with hyparquet; its `place_name` names the places in `changes`);
