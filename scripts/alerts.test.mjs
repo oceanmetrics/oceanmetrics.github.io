@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   ALL_SANCTUARIES, FEEDS, buildSubscribeBody, confirmOutcome, describeRules, feedFile, feedForSelection, feedHref,
-  isEmail, isPlaceId, isToken, manageBody, manageError, manageHref, parseHash, parseQuery, subscribeOutcome, updateBody,
+  feedPlaceName, isEmail, isPlaceId, isToken, manageBody, manageError, manageHref, parseHash, parseQuery, subscribeOutcome, updateBody,
 } from '../static/js/alerts.js'
 import { allowed, offending, selfTest } from './check-no-addresses.mjs'
 
@@ -28,6 +28,12 @@ test('isToken accepts the confirm and manage tokens and refuses anything else', 
   assert.equal(isToken('short'), false)
   assert.equal(isToken(`${TOKEN}<script>`), false)
   assert.equal(isToken(null), false)
+})
+
+test('feedPlaceName: the place in a feed title, whichever word the catalog used', () => {
+  for (const w of ['indicators', 'metrics', 'dashboards']) assert.equal(feedPlaceName(`Ocean Metrics ${w}: Florida Keys`), 'Florida Keys')
+  assert.equal(feedPlaceName('Florida Keys'), 'Florida Keys')
+  assert.equal(feedPlaceName(undefined), '')
 })
 
 test('isEmail and isPlaceId', () => {
