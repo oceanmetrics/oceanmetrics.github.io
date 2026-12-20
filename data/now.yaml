@@ -59,7 +59,7 @@ projects:
     page: /tools/om-atlas/
     site: https://oceanmetrics.io/atlas/
     updated: 2026-11-06
-    phase: The platform behind Places, Indicators and Atlas. Storage moved to Cloudflare R2 in October; the OBIS biodiversity-by-hexagon product refreshes monthly.
+    phase: The platform behind Places, Reports and Atlas. Storage moved to Cloudflare R2 in October; the OBIS biodiversity-by-hexagon product refreshes monthly.
     latest:
       - date: 2026-11-03
         text: OBIS by H3 hexagon v20261101 published, 164.6 million records in 236,073 files, 2.0 GB.
