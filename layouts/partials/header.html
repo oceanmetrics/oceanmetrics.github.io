@@ -6,6 +6,7 @@
   (dict "id" "places" "label" "Places" "href" ("places/" | absURL) "door" true)
   (dict "id" "indicators" "label" "Indicators" "href" ("indicators/" | absURL) "door" true)
   (dict "id" "atlas" "label" "Atlas" "href" ("atlas/" | absURL) "door" true)
+  (dict "id" "data" "label" "Data" "href" ("data/" | relURL) "door" true)
   (dict "id" "alerts" "label" "Alerts" "href" ("alerts/" | relURL))
   (dict "id" "docs" "label" "Docs" "href" ("docs/" | relURL)) }}
 {{ $current := "" }}
@@ -16,12 +17,13 @@
 {{ with site.Params.github }}{{ $items = $items | append (dict "id" "github" "label" "GitHub" "href" .) }}{{ end }}
 {{ if eq .RelPermalink "/docs/" }}{{ $current = "docs" }}{{ end }}
 {{ if eq .Section "alerts" }}{{ $current = "alerts" }}{{ end }}
+{{ if eq .Section "data" }}{{ $current = "data" }}{{ end }}
 {{/* analytics only when the build has a GA4 id: params.ga_id, from the repository variable GA_ID through HUGOxPARAMSxGA_ID
      in deploy.yml (never written in the repo); the bar loads it (@oceanmetrics/nav README "Analytics") */}}
 {{ $ga := trim (string site.Params.ga_id) " " }}
 {{ if not (findRE `^G-[A-Z0-9]{4,16}$` $ga) }}{{ $ga = "" }}{{ end }}
-{{/* eleven items and two controls, without the search field, need about 1,040 px: collapse below that */}}
-<om-nav items="{{ $items | jsonify }}"{{ with $current }} current="{{ . }}"{{ end }} home-href="{{ "" | relURL }}" nosearch collapse-at="1040"{{ with $ga }} data-ga="{{ . }}"{{ end }}>
+{{/* twelve items (Data since 2026-12-20) and two controls, without the search field, need about 1,100 px: collapse below that */}}
+<om-nav items="{{ $items | jsonify }}"{{ with $current }} current="{{ . }}"{{ end }} home-href="{{ "" | relURL }}" nosearch collapse-at="1100"{{ with $ga }} data-ga="{{ . }}"{{ end }}>
   <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
   <a class="btn btn--sm" href="{{ "contact" | relURL }}">Work with me <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 </om-nav>

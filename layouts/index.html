@@ -76,6 +76,7 @@
         </a>
         {{ with index $ex.doors "atlas" }}<p class="door__try">Try: <a href="{{ .url }}">{{ .label }}</a></p>{{ end }}</li>
       </ul>
+      <p class="doors__data">Every collection behind these doors, with its citation and licence: <a href="{{ "data/" | relURL }}">Data</a>.</p>
       {{ with $c }}<p class="doors__asof">Counted from the published catalogs on {{ (time.AsTime .generated).Format "2 Jan 2006" }}.</p>{{ end }}
     </div>
   </section>

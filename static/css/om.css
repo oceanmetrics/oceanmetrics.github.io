@@ -306,6 +306,7 @@ a.card__chip:hover{ border-color:var(--teal-500); color:var(--teal-700); }
   letter-spacing:var(--ls-wide); color:var(--brand-text); display:inline-flex; align-items:center; gap:.5em; }
 .door:hover .door__go{ color:var(--brand-hover); }
 .door__try{ margin:0; padding:0 var(--space-2); font:var(--type-small); color:var(--text-muted); }
+.doors__data{ margin:0 0 var(--space-2); font:var(--type-small); color:var(--text-body); }
 .doors__asof{ margin:0 0 var(--space-6); font:var(--type-small); font-size:var(--text-xs); color:var(--text-muted); }
 @media (prefers-reduced-motion:reduce){ .door, .door:hover{ transition:none; transform:none; } }
 
