@@ -21,13 +21,13 @@ apps:
     folder_label: web/docs
     live: https://oceanmetrics.io/places/docs/
     live_label: Docs page (STAC, layers.json, URL grammar, DuckDB, Python and R recipes)
-  - name: Indicators
-    what: Status and trend of ocean indicators for every place.
+  - name: Reports
+    what: Many places and many indicators in one view, as a matrix, a map or a report to save, share, embed and watch. (The address stays /indicators/.)
     app: https://oceanmetrics.io/indicators/
     readme: https://github.com/oceanmetrics/indicators#readme
     folder: https://github.com/oceanmetrics/indicators/tree/main/docs
     folder_label: docs
-    note: No docs page of its own. The Help menu in the app explains how to read a cell, lists the keyboard shortcuts and five views to try (the Maps section above); the README holds the rest.
+    note: No docs page of its own. One place with its own indicators is its page in Places. The Help menu in the app explains how to read a cell, lists the keyboard shortcuts and five views to try (the Maps section above); the README holds the rest.
   - name: Atlas
     what: The layer browser, one codebase with a skin per organization.
     app: https://oceanmetrics.io/atlas/
@@ -58,7 +58,7 @@ catalogs:
       url: https://storage.oceanmetrics.io/gazetteer/index/layers.json
     - name: Indicators
       file: indicators.json
-      what: The indicator manifest the Indicators app reads.
+      what: The indicator manifest the Reports app reads.
       url: https://storage.oceanmetrics.io/indicators/indicators.json
     - name: Atlas
       file: catalog.json

@@ -74,7 +74,7 @@ list (the changes are on `/alerts/` and in the feeds).
   most.
 - **Example links** (Ben 2026-10-23: the map features must be findable without asking): one "Try:" line under each door
   and the `/docs/` "Maps" section come from **`data/examples.json`** (`doors.places|indicators|atlas`, and `maps`, the
-  five views of the indicators viewer's Help -> Try these, `viewer/src/lib/tryThese.ts` there: change both together).
+  five views of the Reports app's Help (the indicators repo) -> Try these, `viewer/src/lib/tryThese.ts` there: change both together).
   `scripts/examples.test.mjs` (in `npm test`) checks the shape and that every link answers 200 (skipped with
   `OM_OFFLINE=1` or when oceanmetrics.io cannot be reached).
 - **Icons** come from the published `static/brand/v1/icons/icons.css`: `layouts/partials/om-icons-css.html` cuts the few
