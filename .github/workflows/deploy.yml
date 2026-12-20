@@ -48,6 +48,11 @@ jobs:
         # changes/latest.json, feeds/all.xml) through @oceanmetrics/catalog/storage's host rule (OM_STORAGE, else the
         # default). If the bucket does not answer, the committed file (the last good numbers) stays, with a warning.
         run: node scripts/counts.mjs
+      - name: Collections catalog from the bucket
+        # scripts/sync-catalog.mjs -> data/catalog.json, the rows of /data/ (gazetteer, Atlas and obis-h3 STAC, layers.json,
+        # indicators.json) through the same host rule. If the bucket does not answer, the committed file (the last good
+        # catalog) stays, with a warning.
+        run: node scripts/sync-catalog.mjs
       - name: Unit tests and the no-addresses check
         # the pure functions of static/js/alerts.js (request bodies, hash parsing) and: no email address in the repo
         run: |
@@ -118,10 +123,10 @@ jobs:
             sleep 10
           done
           echo "front page: studio hero or doors missing"; exit 1
-      - name: Live alerts pages
-        # the four reader pages and the script answer 200 from oceanmetrics.io (Pages needs a moment to publish)
+      - name: Live alerts and data pages
+        # the four alerts pages, the data list, one collection page and the scripts answer 200 from oceanmetrics.io (Pages needs a moment to publish)
         run: |
-          for p in alerts/ alerts/confirm/ alerts/manage/ alerts/privacy/ js/alerts.js; do
+          for p in alerts/ alerts/confirm/ alerts/manage/ alerts/privacy/ js/alerts.js data/ data/gazetteer/noaa_sanctuaries/ js/data.js; do
             ok=0
             for i in $(seq 1 12); do
               code=$(curl -s -o /dev/null -w '%{http_code}' "https://oceanmetrics.io/$p")
