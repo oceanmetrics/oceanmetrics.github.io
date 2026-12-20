@@ -3,3 +3,5 @@
 /places/
 /dashboards/
 /atlas/
+# the forwarding page of the old embed address links to the app's embed
+/dashboards/embed/
