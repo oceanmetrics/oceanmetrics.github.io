@@ -1,0 +1,3 @@
+{"type":"Collection","id":"places","stac_version":"1.1.0","title":"Places","description":"The 18 sanctuaries with NMS ids.","license":"CC-BY-4.0",
+ "providers":[{"name":"NOAA Office of National Marine Sanctuaries","roles":["producer"]}],"extent":{"spatial":{"bbox":[[0,0,1,1]]},"temporal":{"interval":[[null,null]]}},
+ "links":[],"assets":{"places":{"href":"./places.parquet","type":"application/vnd.apache.parquet","roles":["data"]}}}

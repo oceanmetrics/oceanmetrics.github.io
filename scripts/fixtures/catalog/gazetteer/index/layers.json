@@ -1,0 +1,5 @@
+{"schema":"places-layers","layers":[
+ {"slug":"noaa_sanctuaries","title":"Sanctuaries","kind":"vector","n":18,"version":"2.0.0","license":"CC-PDDC","license_url":"https://www.copyright.gov/title17/92chap1.html#105","citation":"NOAA ONMS. Sanctuaries, v2.0.0. Ocean Metrics gazetteer, 2026.","access":"public"},
+ {"slug":"places","title":"Sanctuaries (NMS codes)","kind":"vector","n":18,"version":"2.0.0","license":"CC-BY-4.0","access":"public"},
+ {"slug":"mr_eez","title":"EEZ","kind":"vector","n":285,"version":"1.0.1","license":"CC-BY-4.0","access":"public","download":false,"raster":{"link":"https://doi.org/10.14284/632"}},
+ {"slug":"secret_layer","title":"Secret","kind":"vector","n":3,"access":"unlisted"}]}

@@ -1,0 +1,10 @@
+{"version":"2026.12.20","indicators":[
+ {"id":"sst:mean","title":"SST","series":"sst","variable":"sst","unit":"degree_C","time_range":["2002-07-01","2026-09-01"],
+  "dataset":{"id":"sst_grid","stac":"https://storage.oceanmetrics.io/gazetteer/erddap/sst_grid/collection.json","doi":"https://doi.org/10.5067/GHGMR-4FJ04","title":"SST grid"}},
+ {"id":"bgc:chl","title":"Chlorophyll-a","series":"bgc","variable":"chl","unit":"mg m-3","time_range":["1993-01-01","2026-08-01"],
+  "dataset":{"id":"BGC_HINDCAST","title":"Biogeochemistry Hindcast","license":"other","citation":"Hindcast citation; https://doi.org/10.48670/moi-00019","doi":"https://doi.org/10.48670/moi-00019",
+   "providers":[{"name":"Copernicus Marine Service","roles":["producer","licensor"],"url":"https://marine.copernicus.eu"},{"name":"NA","roles":["producer"]}],"via":"https://github.com/example/producer"}},
+ {"id":"bgc:no3","title":"Nitrate","series":"bgc","variable":"no3","unit":"mmol m-3","time_range":["1993-01-01","2025-12-01"],
+  "dataset":{"id":"BGC_HINDCAST","title":"Biogeochemistry Hindcast","license":"other","citation":"Hindcast citation","doi":"https://doi.org/10.48670/moi-00019","providers":[{"name":"Copernicus Marine Service","roles":["producer"]}]}},
+ {"id":"held:x","title":"Held","series":"held","variable":"x","unit":null,
+  "dataset":{"id":"HELD_SOURCE","title":"A source we may not redistribute","license":"other","download":false,"providers":[{"name":"Someone","roles":["producer"]}]}}]}

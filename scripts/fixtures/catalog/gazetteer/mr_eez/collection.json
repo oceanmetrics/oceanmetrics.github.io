@@ -1,0 +1,5 @@
+{"type":"Collection","id":"mr_eez","stac_version":"1.1.0","title":"Marine Regions EEZ","description":"Exclusive Economic Zones.","license":"CC-BY-4.0",
+ "providers":[{"name":"Flanders Marine Institute (VLIZ)","roles":["producer","licensor"],"url":"https://www.marineregions.org/"}],
+ "extent":{"spatial":{"bbox":[[-180,-62.8,180,87]]},"temporal":{"interval":[[null,null]]}},"updated":"2026-10-08T14:14:40Z",
+ "links":[{"rel":"via","href":"https://www.marineregions.org/downloads.php","title":"Upstream publisher page"}],
+ "assets":{"places":{"href":"./places.parquet","type":"application/vnd.apache.parquet","roles":["data"]},"places-tiles":{"href":"./places.pmtiles","type":"application/vnd.pmtiles","roles":["tiles"]}}}
