@@ -28,6 +28,9 @@ export const isToken = (t) => typeof t === 'string' && /^[A-Za-z0-9._-]{16,400}$
 
 export const isEmail = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim())
 
+/** the place's name in a feed's title: the catalog says "Ocean Metrics dashboards: <place>" since 0.8.0, "indicators" before */
+export const feedPlaceName = (title) => String(title ?? '').replace(/^Ocean Metrics (?:indicators|metrics|dashboards):\s*/, '')
+
 /** a place id as the gazetteer writes it (`NMS:CINMS`): letters, digits and : . _ - only */
 export const isPlaceId = (s) => typeof s === 'string' && /^[A-Za-z0-9:._-]{1,100}$/.test(s)
 
@@ -212,7 +215,7 @@ function initForm() {
     const dl = $('place-list')
     for (const f of ix?.feeds ?? []) {
       if (f.kind !== 'place') continue
-      const name = String(f.title ?? '').replace(/^Ocean Metrics (?:indicators|metrics):\s*/, '')
+      const name = feedPlaceName(f.title)
       names.set(f.id, name)
       dl.append(Object.assign(document.createElement('option'), { value: f.id, label: name }))
     }
