@@ -155,12 +155,12 @@ test('manage: the link, the bodies, the update rules and the errors', () => {
   assert.match(manageError(500), /Something went wrong/)
 })
 
-test('describeRules words the places and indicators with their excludes', () => {
+test('describeRules words the places and metrics with their excludes', () => {
   assert.equal(describeRules({ places: { include: ['coll:places'], exclude: [] }, indicators: { include: ['*'], exclude: [] } }),
-    'places: coll:places; indicators: *')
+    'places: coll:places; metrics: *')
   assert.equal(describeRules({ places: { include: ['NMS:CINMS'], exclude: [] }, indicators: { include: ['cat:sst'], exclude: ['series:x'] } }),
-    'places: NMS:CINMS; indicators: cat:sst except series:x')
-  assert.equal(describeRules({}), 'places: none; indicators: none')
+    'places: NMS:CINMS; metrics: cat:sst except series:x')
+  assert.equal(describeRules({}), 'places: none; metrics: none')
 })
 
 test('the address check: example addresses and the studio contacts pass, others are caught', () => {

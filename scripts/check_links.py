@@ -79,7 +79,7 @@ class LinkExtractor(HTMLParser):
         """<om-nav items='[{"href":...}]' home-href=...>: the shared bar draws its
         links in a shadow root, so they are not <a> elements in the page. check
         each item href (and home-href); an absolute url on this site's own origin
-        is checked as its path (the doors /places/ /indicators/ /atlas/ are other
+        is checked as its path (the doors /places/ /dashboards/ /atlas/ are other
         apps, listed in the allow-file)."""
         hrefs = [amap.get("home-href")]
         try:

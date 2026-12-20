@@ -5,7 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    # daily, after the indicators' daily check (about 13:20 UTC): the front page's baked door counts
+    # daily, after the Dashboards' daily check (about 13:20 UTC): the front page's baked door counts
     # are a day old at most
     - cron: "17 15 * * *"
 

@@ -177,7 +177,7 @@ test('oneLine: the first sentence, not cut at U.S. or et al.', () => {
   assert.equal(oneLine('x'.repeat(300)).length, 200)
 })
 
-// ---- family, app, Reports link -------------------------------------------------------------------------------------
+// ---- family, app, Dashboards link -------------------------------------------------------------------------------------
 
 test('family of a collection by its place in the store', () => {
   assert.equal(familyOf({ path: 'gazetteer/noaa_sanctuaries' }), 'places')
@@ -193,15 +193,15 @@ test('family of a collection by its place in the store', () => {
 test('the app that opens a collection', () => {
   assert.equal(appOf({ family: 'places', path: 'gazetteer/noaa_sanctuaries', id: 'noaa_sanctuaries' }).href, 'https://oceanmetrics.io/places/l/noaa_sanctuaries')
   assert.deepEqual(appOf({ family: 'grid', path: 'gazetteer/erddap/jplmursst41mday', id: 'erddap/jplmursst41mday' }),
-    { label: 'Reports', href: 'https://oceanmetrics.io/indicators/#view=map&layer=grid:jplmursst41mday' })
+    { label: 'Dashboards', href: 'https://oceanmetrics.io/dashboards/#view=map&layer=grid:jplmursst41mday' })
   assert.equal(appOf({ family: 'species', path: 'atlas/aquamaps_eov', id: 'aquamaps_eov' }).href, 'https://oceanmetrics.io/atlas/?c=aquamaps_eov')
   assert.equal(appOf({ family: 'species', path: 'example/stac/v7/bl', id: 'bl', linked: true }).href, 'https://oceanmetrics.io/atlas/')
   assert.equal(appOf({ family: 'source', path: 'indicators/sources/x', id: 'x' }), null)
 })
 
-test('the Reports link selects whole series as series:<id> and the rest by id', () => {
+test('the Dashboards link selects whole series as series:<id> and the rest by id', () => {
   const ind = [{ id: 'a1', series: 'a' }, { id: 'a2', series: 'a' }, { id: 'b1', series: 'b' }, { id: 'b2', series: 'b' }]
-  assert.equal(reportsHref(['a1', 'a2', 'b1'], ind), 'https://oceanmetrics.io/indicators/#ii=series:a,b1')
+  assert.equal(reportsHref(['a1', 'a2', 'b1'], ind), 'https://oceanmetrics.io/dashboards/#ii=series:a,b1')
   assert.equal(reportsHref([], ind), null)
 })
 
@@ -248,7 +248,7 @@ test('a build over the fixture tree: rows, families, missing fields, JSON-LD', a
   assert.equal(src.id, 'BGC_HINDCAST')
   assert.deepEqual(src.providers.map(p => p.name), ['Copernicus Marine Service'], 'the provider named NA is dropped and the duplicate is one')
   assert.deepEqual(src.extent, { bbox: null, start: '1993-01-01', end: '2026-08-01' })
-  assert.equal(src.indicators_href, 'https://oceanmetrics.io/indicators/#ii=series:bgc')
+  assert.equal(src.indicators_href, 'https://oceanmetrics.io/dashboards/#ii=series:bgc')
   assert.equal(src.stac, null)
   assert.equal(src.described_in, `${HOST}/indicators/indicators.json`)
 })
