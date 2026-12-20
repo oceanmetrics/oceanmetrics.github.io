@@ -14,10 +14,10 @@ test('three doors, each with a label and a link', () => {
   for (const d of Object.values(ex.doors)) assert.ok(d.label && d.url)
 })
 
-test('the dashboards door is Then vs Now at the Channel Islands, the same link as the compare map', () => {
+test('the dashboards door is Then vs Now at the Florida Keys, the same link as the compare map', () => {
   assert.equal(ex.doors.indicators.url, ex.maps.find((m) => m.id === 'compare').url)
   assert.match(ex.doors.indicators.url, /&t2=2016-07/)
-  assert.match(ex.doors.indicators.url, /&place=NMS:CINMS/)
+  assert.match(ex.doors.indicators.url, /&place=ONMS:FKNMS/)
 })
 
 test('five maps in the viewer\'s Try these order, one sentence each', () => {
