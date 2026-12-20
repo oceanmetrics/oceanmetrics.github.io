@@ -1,0 +1,144 @@
+{{ define "main" }}
+{{/* one collection: the row of data/catalog.json that content/data/_content.gotmpl gave this page (.Params.row).
+     the order is fixed: title and meta line, notices, description and keywords, Cite, What is in it, Use it, Providers.
+     a field the record does not state prints "not stated", so the gap is visible. never a contact's email; never a file
+     link when files are not offered (the sync writes none). */}}
+{{ $r := .Params.row }}
+{{ $fam := dict }}{{ range (hugo.Data.catalog | default dict).families }}{{ if eq .id $r.family }}{{ $fam = . }}{{ end }}{{ end }}
+{{ $ns := `<span class="ns">not stated</span>` | safeHTML }}
+<main class="data-page">
+  <section class="page-header">
+    <div class="page-header__inner">
+      <a class="eyebrow eyebrow--rule eyebrow--ondark data-page__up" href="{{ "data/" | relURL }}">Data · {{ $fam.label | default $r.family }}</a>
+      <h1>{{ $r.title }}</h1>
+      <p class="data-meta">
+        <span><span class="data-meta__k">Provider</span> {{ with $r.provider }}{{ . }}{{ else }}{{ $ns }}{{ end }}</span>
+        <span><span class="data-meta__k">Licence</span> {{ with $r.license.label }}{{ . }}{{ else }}{{ $ns }}{{ end }}</span>
+        <span><span class="data-meta__k">Family</span> {{ $fam.label | default $r.family }}</span>
+        <span><span class="data-meta__k">Version</span> {{ with $r.version }}{{ . }}{{ else }}{{ $ns }}{{ end }}</span>
+        <span><span class="data-meta__k">Updated</span> {{ with $r.updated }}<time datetime="{{ . }}">{{ (time.AsTime .).Format "2 Jan 2006" }}</time>{{ else }}{{ $ns }}{{ end }}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container data-body">
+
+      {{/* ---- notices ---- */}}
+      {{ if not $r.download }}
+      <p class="data-note data-note--files" role="note"><strong>Files are not offered for download.</strong> The apps draw this collection; its record, citation and licence are here.{{ with index $r.source_links 0 }} To get the data, go to <a href="{{ .href }}" rel="noopener">its publisher</a>.{{ end }}</p>
+      {{ end }}
+      {{ if $r.linked_only }}
+      <p class="data-note" role="note"><strong>Linked, not hosted.</strong> The Atlas links this collection from {{ index $r.served_by 0 }}; Ocean Metrics does not host it, and this page has not read its record. Its <a href="{{ $r.stac }}" rel="noopener">STAC collection</a> holds the details.</p>
+      {{ else if eq $r.hosting "linked" }}
+      <p class="data-note" role="note"><strong>Linked, not hosted.</strong> Ocean Metrics describes this collection{{ if eq $r.family "source" }} and computes indicators from it{{ end }}; {{ with $r.served_by }}the data are served by {{ delimit . ", " " and " }}{{ else }}the data stay with their publisher{{ end }}.</p>
+      {{ end }}
+      {{ with $r.status }}{{ if .value }}
+      <p class="data-note" role="note"><strong>Status: {{ replace .value "_" " " }}</strong>{{ with .date }} since {{ (time.AsTime .).Format "2 Jan 2006" }}{{ end }}{{ with .source }} (<a href="{{ . }}" rel="noopener">source</a>){{ end }}.</p>
+      {{ end }}{{ end }}
+      {{ if $r.deprecated }}<p class="data-note" role="note"><strong>Deprecated.</strong> The record marks this collection as no longer maintained.</p>{{ end }}
+
+      {{/* ---- description and keywords ---- */}}
+      <div class="data-desc">
+        {{/* the producer's text, escaped: paragraphs at blank lines and `code` spans, nothing else is read as markup */}}
+        {{ with $r.description }}{{ range split . "\n\n" }}<p>{{ range $i, $part := split . "`" }}{{ if modBool $i 2 }}{{ $part }}{{ else }}<code>{{ $part }}</code>{{ end }}{{ end }}</p>{{ end }}{{ else }}<p>Description {{ $ns }}.</p>{{ end }}
+      </div>
+      <p class="data-kw"><span class="data-meta__k">Keywords</span>
+        {{ range $r.keywords }}<a class="tag tag--topic" href="{{ "data/" | relURL }}?q={{ . | urlquery }}">{{ . }}</a> {{ else }}{{ $ns }}{{ end }}
+      </p>
+      {{ range $r.aliases }}<p class="data-alias"><span class="data-meta__k">Also published as</span> <code>{{ .id }}</code> (<a href="{{ .stac }}">STAC</a>).{{ with .note }} {{ . }}{{ end }}</p>{{ end }}
+
+      {{/* ---- cite ---- */}}
+      <h2 class="docs-h" id="cite">Cite</h2>
+      {{ with $r.citation }}
+      <div class="data-cite">
+        <p class="data-cite__text" id="cite-text">{{ . }}</p>
+        <button type="button" class="btn btn--outline btn--sm" data-copy="cite-text" hidden><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy</span></button>
+      </div>
+      {{ else }}
+      <p>Citation {{ $ns }} in the record. Credit the provider{{ with $r.provider }} ({{ . }}){{ end }} and give the address of this page.</p>
+      {{ end }}
+      <p><span class="data-meta__k">DOI</span> {{ with $r.doi }}<a href="{{ . }}" rel="noopener">{{ . }}</a>{{ else }}{{ $ns }}{{ end }}</p>
+      {{ with $r.references }}
+      <details class="data-refs"><summary>{{ len . }} reference{{ if gt (len .) 1 }}s{{ end }} the record lists</summary>
+        <ul>{{ range . }}<li>{{ .citation }}{{ with .doi }} <a href="{{ . }}" rel="noopener">{{ . }}</a>{{ end }}</li>{{ end }}</ul>
+      </details>
+      {{ end }}
+
+      {{/* ---- what is in it ---- */}}
+      <h2 class="docs-h" id="contents">What is in it</h2>
+      <dl class="data-facts">
+        <div><dt>Extent</dt><dd>{{ with $r.extent.bbox }}{{ printf "%.2f" (index . 0) }}, {{ printf "%.2f" (index . 1) }} to {{ printf "%.2f" (index . 2) }}, {{ printf "%.2f" (index . 3) }} <span class="data-unit">(west, south to east, north; degrees)</span>{{ else }}{{ $ns }}{{ end }}</dd></div>
+        <div><dt>Time span</dt><dd>{{ if or $r.extent.start $r.extent.end }}{{ $r.extent.start | default "open" }} to {{ $r.extent.end | default "open (ongoing)" }}{{ else }}{{ $ns }}{{ end }}</dd></div>
+        {{ with $r.time_step }}<div><dt>Time step</dt><dd>{{ . }}</dd></div>{{ end }}
+        <div><dt>Update cadence</dt><dd>{{ with $r.cadence }}{{ . }}{{ else }}{{ $ns }}{{ end }}</dd></div>
+        {{ with $r.counts }}
+        {{ with .places }}<div><dt>Places</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
+        {{ with .rows }}<div><dt>Rows</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
+        {{ with .items }}<div><dt>Items</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
+        {{ with .models }}<div><dt>Models</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
+        {{ with .indicators }}<div><dt>Indicators</dt><dd>{{ . }} in Reports</dd></div>{{ end }}
+        {{ end }}
+      </dl>
+      <h3 class="data-h3">Variables{{ with $r.variables }} <span class="data-group__n">{{ len . }}</span>{{ end }}</h3>
+      {{ with $r.variables }}
+      {{ $many := gt (len .) 12 }}
+      {{ if $many }}<details class="data-vars-wrap"><summary>Show all {{ len . }}</summary>{{ end }}
+      <div class="data-table-wrap"><table class="data-vars">
+        <thead><tr><th scope="col">Name</th><th scope="col">Unit</th><th scope="col">Description</th></tr></thead>
+        <tbody>{{ range . }}<tr><td><code>{{ .name }}</code></td><td>{{ with .unit }}{{ . }}{{ else }}<span class="ns">—</span>{{ end }}</td><td>{{ .description }}</td></tr>{{ end }}</tbody>
+      </table></div>
+      {{ if $many }}</details>{{ end }}
+      {{ else }}<p>Variables {{ $ns }}.</p>{{ end }}
+
+      {{/* ---- use it ---- */}}
+      <h2 class="docs-h" id="use">Use it</h2>
+      <div class="data-use">
+        {{ with $r.app }}<a class="btn" href="{{ .href }}">Open in {{ .label }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>{{ end }}
+        {{ if and $r.indicators_href (ne $r.family "source") }}<a class="btn btn--outline" href="{{ $r.indicators_href }}">{{ $r.counts.indicators }} indicator{{ if gt $r.counts.indicators 1 }}s{{ end }} in Reports</a>{{ end }}
+      </div>
+      <h3 class="data-h3">Files</h3>
+      {{ if not $r.download }}
+      <p>Not offered for download.</p>
+      {{ else if $r.files }}
+      <ul class="data-files">
+        {{ range $r.files }}
+        <li>{{ if .href }}<a href="{{ .href }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+          <span class="data-unit">{{ .format | default "format not stated" }}{{ with .size }} · {{ . }}{{ end }}</span>
+          {{ with .template }}<code class="data-template">{{ . }}</code><span class="data-unit">a query template: fill the braces</span>{{ end }}</li>
+        {{ end }}
+      </ul>
+      {{ else if $r.counts.items }}
+      <p>{{ lang.FormatNumberCustom 0 $r.counts.items }} items, each with its files, listed in the STAC collection below.</p>
+      {{ else }}
+      <p>{{ if $r.linked_only }}Listed in the collection's own record.{{ else }}None listed in the record.{{ end }}</p>
+      {{ end }}
+      <dl class="data-facts">
+        <div><dt>STAC</dt><dd>{{ with $r.stac }}<a class="data-stac" href="{{ . }}">{{ . }}</a>{{ else }}none yet{{ with $r.described_in }}; described in the <a href="{{ . }}">indicators manifest</a>{{ end }}{{ end }}</dd></div>
+        {{ range $r.source_links }}<div><dt>{{ if eq .rel "describedby" }}Documentation{{ else if eq .rel "about" }}About{{ else }}Source{{ end }}</dt><dd><a href="{{ .href }}" rel="noopener">{{ .title | default .href }}</a></dd></div>{{ end }}
+      </dl>
+
+      {{/* ---- providers and contacts ---- */}}
+      <h2 class="docs-h" id="providers">Providers</h2>
+      {{ with $r.providers }}
+      <ul class="data-providers">
+        {{ range . }}<li>{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}{{ with .roles }} <span class="data-unit">{{ delimit . ", " }}</span>{{ end }}</li>{{ end }}
+      </ul>
+      {{ else }}<p>Providers {{ $ns }}.</p>{{ end }}
+      {{ with $r.contacts }}
+      <h3 class="data-h3">Contacts</h3>
+      <ul class="data-providers">{{ range . }}<li>{{ .name | default .organization }}{{ with .roles }} <span class="data-unit">{{ delimit . ", " }}</span>{{ end }}</li>{{ end }}</ul>
+      {{ end }}
+      <p><span class="data-meta__k">Licence</span> {{ with $r.license.id }}{{ with $r.license.url }}<a href="{{ . }}" rel="noopener">{{ $r.license.label }}</a>{{ else }}{{ $r.license.label }}{{ end }} <code>{{ . }}</code>{{ else }}{{ $ns }}{{ end }}</p>
+      {{ with $r.terms_note }}<p class="data-note" role="note">{{ . }}</p>{{ end }}
+
+      {{ with $r.missing }}
+      {{ $words := dict "description" "description" "providers" "providers" "license" "licence" "citation" "citation" "doi" "DOI" "keywords" "keywords" "bbox" "spatial extent" "time" "time span" "variables" "variables" "updated" "update date" "version" "version" }}
+      {{ $list := slice }}{{ range . }}{{ $list = $list | append (index $words . | default .) }}{{ end }}
+      <p class="data-missing">This record does not state: {{ delimit $list ", " " and " }}.</p>
+      {{ end }}
+    </div>
+  </section>
+</main>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/data.js" | relURL }}" defer></script>{{ end }}

@@ -1,0 +1,95 @@
+{{ define "main" }}
+{{/* /data/: every collection of data/catalog.json (scripts/sync-catalog.mjs), grouped by family, as plain HTML that reads
+     without JavaScript. static/js/data.js filters the rows in place (text and facets, state in the URL:
+     ?q=sst&family=grid&provider=<slug>&licence=open&doi=1&files=1); the controls stay hidden until it runs. */}}
+{{ $d := hugo.Data.catalog | default dict }}
+{{ $rows := $d.rows | default slice }}
+{{/* providers for the select: the one-line provider of each row, most frequent first */}}
+{{ $prov := dict }}
+{{ range $rows }}{{ with .provider }}{{ $k := urlize . }}{{ $n := 0 }}{{ with index $prov $k }}{{ $n = .n }}{{ end }}{{ $prov = merge $prov (dict $k (dict "name" . "n" (add $n 1))) }}{{ end }}{{ end }}
+{{ $provList := slice }}{{ range $k, $v := $prov }}{{ $provList = $provList | append (dict "key" $k "name" $v.name "n" $v.n) }}{{ end }}
+{{ $licN := dict }}{{ range $rows }}{{ $licN = merge $licN (dict .license.cls (add (index $licN .license.cls | default 0) 1)) }}{{ end }}
+{{ $nDoi := 0 }}{{ $nFiles := 0 }}
+{{ range $rows }}{{ if .doi }}{{ $nDoi = add $nDoi 1 }}{{ end }}{{ if and .download (gt (len .files) 0) }}{{ $nFiles = add $nFiles 1 }}{{ end }}{{ end }}
+<main>
+  <section class="page-header">
+    <div class="page-header__inner">
+      <span class="eyebrow eyebrow--rule eyebrow--ondark">{{ .Params.eyebrow }}</span>
+      <h1>{{ .Title }}</h1>
+      <p class="page-header__lead">{{ .Params.summary }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container docs-wrap">
+      <p class="docs-lede">A <strong>collection</strong> is one dataset: a set of place boundaries, a grid, a table or a map layer. Each has a page that says what is in it, who made it, how to cite it, under what licence, and where to open it. The list is read from the published STAC catalogs of the <a href="https://storage.oceanmetrics.io/gazetteer/catalog.json">gazetteer</a> and the <a href="https://storage.oceanmetrics.io/atlas/catalog.json">Atlas</a>, the <a href="https://storage.oceanmetrics.io/obis-h3/collection.json">OBIS H3</a> collection and the <a href="https://storage.oceanmetrics.io/indicators/indicators.json">indicators manifest</a>{{ with $d.generated }}, on {{ (time.AsTime .).Format "2 Jan 2006" }}{{ end }}. Where a record does not state a field, the page says “not stated”.</p>
+
+      {{ if $rows }}
+      <form class="data-filter" data-filter role="search" aria-label="Filter collections" hidden onsubmit="return false">
+        <div class="tag-filter__bar">
+          <i class="fas fa-magnifying-glass tag-filter__icon" aria-hidden="true"></i>
+          <label class="visually-hidden" for="data-q">Search collections</label>
+          <input id="data-q" type="search" class="tag-filter__text" name="q" data-q placeholder="Search titles, providers, variables…" autocomplete="off">
+        </div>
+        <div class="tools-filter__row">
+          <span class="tools-filter__label" id="f-family">Family</span>
+          <div class="tools-filter__pills" role="group" aria-labelledby="f-family">
+            {{ range $d.families }}<button type="button" class="tag tag--place" data-pill data-facet="family" data-value="{{ .id }}" aria-pressed="false">{{ .label }}<span class="tag__count">{{ .count }}</span></button>{{ end }}
+          </div>
+        </div>
+        <div class="tools-filter__row">
+          <span class="tools-filter__label" id="f-licence">Licence</span>
+          <div class="tools-filter__pills" role="group" aria-labelledby="f-licence">
+            {{ range slice "open" "nc" "other" }}{{ $k := . }}{{ $label := index $d.license_classes $k }}{{ with index $licN $k }}<button type="button" class="tag tag--org" data-pill data-facet="licence" data-value="{{ $k }}" aria-pressed="false">{{ $label }}<span class="tag__count">{{ . }}</span></button>{{ end }}{{ end }}
+          </div>
+        </div>
+        <div class="tools-filter__row">
+          <span class="tools-filter__label" id="f-more">Also</span>
+          <div class="tools-filter__pills" role="group" aria-labelledby="f-more">
+            <button type="button" class="tag tag--method" data-pill data-facet="doi" data-value="1" aria-pressed="false">Has a DOI<span class="tag__count">{{ $nDoi }}</span></button>
+            <button type="button" class="tag tag--method" data-pill data-facet="files" data-value="1" aria-pressed="false">Files offered<span class="tag__count">{{ $nFiles }}</span></button>
+            <label class="data-filter__provider"><span class="visually-hidden">Provider</span>
+              <select name="provider" data-provider>
+                <option value="">Any provider</option>
+                {{ range sort $provList "n" "desc" }}<option value="{{ .key }}">{{ .name }} ({{ .n }})</option>{{ end }}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="tag-filter__foot">
+          <span class="tag-filter__count" data-count aria-live="polite">{{ len $rows }} collections</span>
+          <button type="button" class="btn btn--ghost btn--sm" data-clear hidden><i class="fas fa-xmark" aria-hidden="true"></i> Clear filters</button>
+        </div>
+      </form>
+
+      <p class="data-empty" data-empty hidden>No collection matches those words and filters. <button type="button" class="btn btn--ghost btn--sm" data-clear>Clear filters</button></p>
+
+      {{ range $d.families }}
+      {{ $fam := . }}
+      <section class="data-group" data-group="{{ .id }}" aria-labelledby="fam-{{ .id }}">
+        <h2 class="docs-h" id="fam-{{ .id }}">{{ .label }} <span class="data-group__n" data-group-count>{{ .count }}</span></h2>
+        <p class="data-group__what">{{ .what }}</p>
+        <ul class="catalog-list data-list">
+          {{ range where $rows "family" .id }}
+          {{ $terms := slice .id (.stac_id | default "") $fam.label }}
+          {{ range .keywords }}{{ $terms = $terms | append . }}{{ end }}
+          {{ range .providers }}{{ $terms = $terms | append .name }}{{ end }}
+          {{ range first 40 .variables }}{{ $terms = $terms | append .name }}{{ end }}
+          {{ range .aliases }}{{ $terms = $terms | append .id }}{{ end }}
+          <li class="data-row" data-row data-family="{{ .family }}" data-provider="{{ with .provider }}{{ urlize . }}{{ end }}" data-licence="{{ .license.cls }}" data-doi="{{ if .doi }}1{{ else }}0{{ end }}" data-files="{{ if and .download (gt (len .files) 0) }}1{{ else }}0{{ end }}" data-terms="{{ lower (delimit $terms " ") }}">
+            <a class="data-row__title" href="{{ printf "data/%s/" .path | relURL }}">{{ .title }}</a>
+            <span class="data-row__meta">{{ .provider | default "Provider not stated" }} · {{ .license.label | default "Licence not stated" }}{{ if not .download }} · files not offered{{ else if eq .hosting "linked" }} · linked{{ end }}</span>
+            {{ with .summary }}<p class="data-row__what">{{ . }}</p>{{ end }}
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+      {{ else }}
+      <p class="docs-lede">The list is generated at build: run <code>npm ci &amp;&amp; npm run catalog</code> before <code>hugo</code>.</p>
+      {{ end }}
+    </div>
+  </section>
+</main>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/data.js" | relURL }}" defer></script>{{ end }}

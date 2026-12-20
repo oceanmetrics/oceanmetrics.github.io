@@ -1,0 +1,11 @@
+{{/* one page per collection of data/catalog.json (scripts/sync-catalog.mjs reads the published catalogs from the storage
+     host at build). the page path is the collection's store path, lower-cased by Hugo; the whole row rides in params.row
+     and layouts/data/single.html prints it. an alias (the legacy `places` collection) has no row: its target names it. */}}
+{{ range (hugo.Data.catalog | default dict).rows }}
+  {{ $.AddPage (dict
+    "path"   .path
+    "title"  .title
+    "kind"   "page"
+    "params" (dict "row" . "description" (.summary | default .title) "layout" "data")
+  ) }}
+{{ end }}
