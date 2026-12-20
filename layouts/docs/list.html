@@ -20,11 +20,11 @@
       <p><a class="btn btn--outline btn--sm" href="{{ .example }}">{{ .example_label }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
       {{ end }}
 
-      {{/* the map features (Ben 2026-10-23: findable without asking): the five "Try these" of the Reports app's Help,
+      {{/* the map features (Ben 2026-10-23: findable without asking): the five "Try these" of the Dashboards app's Help,
            from data/examples.json (shared with the front page's doors; scripts/examples.test.mjs) */}}
       {{ with hugo.Data.examples }}
       <h2 class="docs-h" id="maps">Maps</h2>
-      <p class="docs-lede">The layer under the map, the period scrubber and Then vs Now are in the Reports app's Map tab: choose a
+      <p class="docs-lede">The layer under the map, the period scrubber and Then vs Now are in the Dashboards app's Map tab: choose a
         "Layer under the map" (sea surface temperature, chlorophyll, …), move the Period, and turn on Compare for Then vs Now. A Place page
         draws the same layer at one month and opens Then vs Now from its button. Try these:</p>
       <ul class="docs-maps">
@@ -63,6 +63,13 @@
           <p class="docs-app__what">Mark, palette, type and the rules that keep the apps coherent; <a href="{{ "brand/v1/icons/" | relURL }}">the icon set</a>.</p>
         </article>
       </div>
+
+      {{ with .Params.metric }}
+      <h2 class="docs-h" id="metric">{{ .title }}</h2>
+      <ul class="docs-lines">
+        {{ range .lines }}<li>{{ . | safeHTML }}</li>{{ end }}
+      </ul>
+      {{ end }}
 
       {{ with .Params.catalogs }}
       <h2 class="docs-h">Catalog entry points</h2>

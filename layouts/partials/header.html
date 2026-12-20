@@ -1,10 +1,10 @@
 {{/* the one Ocean Metrics bar (@oceanmetrics/nav, pinned in package.json, mounted by hugo.yaml as assets/om-nav):
      the three doors, Alerts and Docs, then the studio menu and GitHub as links; the theme toggle
      and the CTA ride in the slot. The bar's place search is off here (`nosearch`, Ben 2026-11-12: a search that finds
-     only places, not their indicators and data, is not worth the room yet). No door is current on the studio site. */}}
+     only places, not their metrics and data, is not worth the room yet). No door is current on the studio site. */}}
 {{ $items := slice
   (dict "id" "places" "label" "Places" "href" ("places/" | absURL) "door" true)
-  (dict "id" "indicators" "label" "Reports" "href" ("indicators/" | absURL) "door" true)
+  (dict "id" "indicators" "label" "Dashboards" "href" ("dashboards/" | absURL) "door" true)
   (dict "id" "atlas" "label" "Atlas" "href" ("atlas/" | absURL) "door" true)
   (dict "id" "data" "label" "Data" "href" ("data/" | relURL) "door" true)
   (dict "id" "alerts" "label" "Alerts" "href" ("alerts/" | relURL))
