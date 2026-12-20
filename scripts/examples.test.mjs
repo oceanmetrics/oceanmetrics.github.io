@@ -14,7 +14,7 @@ test('three doors, each with a label and a link', () => {
   for (const d of Object.values(ex.doors)) assert.ok(d.label && d.url)
 })
 
-test('the indicators door is Then vs Now at the Channel Islands, the same link as the compare map', () => {
+test('the dashboards door is Then vs Now at the Channel Islands, the same link as the compare map', () => {
   assert.equal(ex.doors.indicators.url, ex.maps.find((m) => m.id === 'compare').url)
   assert.match(ex.doors.indicators.url, /&t2=2016-07/)
   assert.match(ex.doors.indicators.url, /&place=NMS:CINMS/)
@@ -25,7 +25,7 @@ test('five maps in the viewer\'s Try these order, one sentence each', () => {
   for (const m of ex.maps) {
     assert.ok(m.label, m.id)
     assert.match(m.sentence, /^[A-Z][^]*\.$/, m.id)
-    assert.ok(m.url.startsWith('https://oceanmetrics.io/indicators/#view='), m.id)
+    assert.ok(m.url.startsWith('https://oceanmetrics.io/dashboards/#view='), m.id)
   }
 })
 

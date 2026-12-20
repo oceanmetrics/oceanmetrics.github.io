@@ -31,7 +31,7 @@
       {{ if $r.linked_only }}
       <p class="data-note" role="note"><strong>Linked, not hosted.</strong> The Atlas links this collection from {{ index $r.served_by 0 }}; Ocean Metrics does not host it, and this page has not read its record. Its <a href="{{ $r.stac }}" rel="noopener">STAC collection</a> holds the details.</p>
       {{ else if eq $r.hosting "linked" }}
-      <p class="data-note" role="note"><strong>Linked, not hosted.</strong> Ocean Metrics describes this collection{{ if eq $r.family "source" }} and computes indicators from it{{ end }}; {{ with $r.served_by }}the data are served by {{ delimit . ", " " and " }}{{ else }}the data stay with their publisher{{ end }}.</p>
+      <p class="data-note" role="note"><strong>Linked, not hosted.</strong> Ocean Metrics describes this collection{{ if eq $r.family "source" }} and computes metrics from it{{ end }}; {{ with $r.served_by }}the data are served by {{ delimit . ", " " and " }}{{ else }}the data stay with their publisher{{ end }}.</p>
       {{ end }}
       {{ with $r.status }}{{ if .value }}
       <p class="data-note" role="note"><strong>Status: {{ replace .value "_" " " }}</strong>{{ with .date }} since {{ (time.AsTime .).Format "2 Jan 2006" }}{{ end }}{{ with .source }} (<a href="{{ . }}" rel="noopener">source</a>){{ end }}.</p>
@@ -77,7 +77,7 @@
         {{ with .rows }}<div><dt>Rows</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
         {{ with .items }}<div><dt>Items</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
         {{ with .models }}<div><dt>Models</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
-        {{ with .indicators }}<div><dt>Indicators</dt><dd>{{ . }} in Reports</dd></div>{{ end }}
+        {{ with .indicators }}<div><dt>Metrics</dt><dd>{{ . }} in Dashboards</dd></div>{{ end }}
         {{ end }}
       </dl>
       <h3 class="data-h3">Variables{{ with $r.variables }} <span class="data-group__n">{{ len . }}</span>{{ end }}</h3>
@@ -95,7 +95,7 @@
       <h2 class="docs-h" id="use">Use it</h2>
       <div class="data-use">
         {{ with $r.app }}<a class="btn" href="{{ .href }}">Open in {{ .label }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>{{ end }}
-        {{ if and $r.indicators_href (ne $r.family "source") }}<a class="btn btn--outline" href="{{ $r.indicators_href }}">{{ $r.counts.indicators }} indicator{{ if gt $r.counts.indicators 1 }}s{{ end }} in Reports</a>{{ end }}
+        {{ if and $r.indicators_href (ne $r.family "source") }}<a class="btn btn--outline" href="{{ $r.indicators_href }}">{{ $r.counts.indicators }} metric{{ if gt $r.counts.indicators 1 }}s{{ end }} in Dashboards</a>{{ end }}
       </div>
       <h3 class="data-h3">Files</h3>
       {{ if not $r.download }}
@@ -114,7 +114,7 @@
       <p>{{ if $r.linked_only }}Listed in the collection's own record.{{ else }}None listed in the record.{{ end }}</p>
       {{ end }}
       <dl class="data-facts">
-        <div><dt>STAC</dt><dd>{{ with $r.stac }}<a class="data-stac" href="{{ . }}">{{ . }}</a>{{ else }}none yet{{ with $r.described_in }}; described in the <a href="{{ . }}">indicators manifest</a>{{ end }}{{ end }}</dd></div>
+        <div><dt>STAC</dt><dd>{{ with $r.stac }}<a class="data-stac" href="{{ . }}">{{ . }}</a>{{ else }}none yet{{ with $r.described_in }}; described in the <a href="{{ . }}">metrics manifest</a>{{ end }}{{ end }}</dd></div>
         {{ range $r.source_links }}<div><dt>{{ if eq .rel "describedby" }}Documentation{{ else if eq .rel "about" }}About{{ else }}Source{{ end }}</dt><dd><a href="{{ .href }}" rel="noopener">{{ .title | default .href }}</a></dd></div>{{ end }}
       </dl>
 

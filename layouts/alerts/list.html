@@ -15,7 +15,7 @@
   <section class="section">
     <div class="container alerts-wrap">
       <h2 class="docs-h">Get an email when something changes</h2>
-      <p class="docs-lede">Pick what to watch. You get one mail a day, or a week, when an indicator there gets its first value or moves to a different status. Statuses are relative to each place's own record, not better or worse. Nothing is sent until you confirm from the mail we send first.</p>
+      <p class="docs-lede">Pick what to watch. You get one mail a day, or a week, when a metric there gets its first value or moves to a different status. Statuses are relative to each place's own record, not better or worse. Nothing is sent until you confirm from the mail we send first.</p>
 
       <form id="alerts-form" class="alerts-form" data-turnstile-key="{{ site.Params.turnstile_site_key }}" novalidate>
         <label class="alerts-field" for="email">Your email address
@@ -39,8 +39,8 @@
 
         <fieldset class="alerts-choice">
           <legend>Tell me about</legend>
-          <label class="alerts-opt"><input type="checkbox" name="kinds" value="status" checked> <span>Status changes <small>an indicator moves to a different status</small></span></label>
-          <label class="alerts-opt"><input type="checkbox" name="kinds" value="new"> <span>First values <small>an indicator gets its first value for a place</small></span></label>
+          <label class="alerts-opt"><input type="checkbox" name="kinds" value="status" checked> <span>Status changes <small>a metric moves to a different status</small></span></label>
+          <label class="alerts-opt"><input type="checkbox" name="kinds" value="new"> <span>First values <small>a metric gets its first value for a place</small></span></label>
         </fieldset>
 
         <fieldset class="alerts-choice">

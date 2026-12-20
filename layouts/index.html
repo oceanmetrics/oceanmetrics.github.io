@@ -56,14 +56,14 @@
           <span class="door__go">Find a place <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </a>
         {{ with index $ex.doors "places" }}<p class="door__try">Try: <a href="{{ .url }}">{{ .label }}</a></p>{{ end }}</li>
-        <li><a class="door" href="{{ $site }}indicators/">
-          <span class="door__head"><i class="om-i om-i-view-scorecard door__icon" aria-hidden="true"></i><span class="door__name">Reports</span></span>
+        <li><a class="door" href="{{ $site }}dashboards/">
+          <span class="door__head"><i class="om-i om-i-view-scorecard door__icon" aria-hidden="true"></i><span class="door__name">Dashboards</span></span>
           {{ with $c }}<span class="door__counts">
-            <span class="stat"><span class="stat__value">{{ lang.FormatNumberCustom 0 .indicators.indicators }}</span><span class="stat__label">indicators</span></span>
+            <span class="stat"><span class="stat__value">{{ lang.FormatNumberCustom 0 .indicators.indicators }}</span><span class="stat__label">metrics</span></span>
             <span class="stat"><span class="stat__value">{{ lang.FormatNumberCustom 0 .indicators.places }}</span><span class="stat__label">places</span></span>
           </span>{{ end }}
-          <span class="door__what">Many places and many indicators in one view: a matrix, a map or a report to save, share, embed and watch, with the data behind every number.</span>
-          <span class="door__go">Open Reports <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="door__what">Choose places and metrics once, then see them together as a matrix, a map or a report to save, share, embed and watch, with the data behind every number.</span>
+          <span class="door__go">Open Dashboards <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </a>
         {{ with index $ex.doors "indicators" }}<p class="door__try">Try: <a href="{{ .url }}">{{ .label }}</a></p>{{ end }}</li>
         <li><a class="door" href="{{ $site }}atlas/">

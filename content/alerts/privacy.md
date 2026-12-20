@@ -11,7 +11,7 @@ The alerts are a small service of their own (a Cloudflare Worker with a key-valu
 
 - **Your address, encrypted.** It is kept only so that the alert mails can be sent. It is encrypted before it is stored (AES-256-GCM); the key is a secret of the service and is not in any repository. The address is in plain text only in the service's memory while a mail is sent, and in the request to the mail provider.
 - **A fingerprint of your address**, a one-way hash. It is how the service recognizes the same address without reading it, and how it avoids mailing an address that unsubscribed, bounced or complained.
-- **The rules of each alert**: the places and indicators watched, the kinds of change (status changes, first values), how often, the title shown in the list, where you subscribed from, when it was confirmed and when a mail was last sent. No name, no organization, no IP address.
+- **The rules of each alert**: the places and metrics watched, the kinds of change (status changes, first values), how often, the title shown in the list, where you subscribed from, when it was confirmed and when a mail was last sent. No name, no organization, no IP address.
 - **Short-lived counters** for rate limiting, keyed by a hash of the connection, never by the address or the plain IP address, and gone after a few minutes.
 - **Usage counts**: one anonymous count per request and per mail (which route, which outcome). Never an address.
 

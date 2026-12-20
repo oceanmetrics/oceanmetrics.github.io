@@ -62,7 +62,7 @@ list (the changes are on `/alerts/` and in the feeds).
   (`OM_STORAGE`, else the package default, `https://storage.oceanmetrics.io`; a setting that names the retired S3 bucket is
   refused), and writes `data/counts.json`:
   - Places: `gazetteer/index/layers.json` rows (layers) and the sum of each row's `n` (places);
-  - Indicators: `indicators/indicators.json` indicators, and the distinct `place_id`s of `indicators/coverage.parquet`
+  - Dashboards (metrics): `indicators/indicators.json` metrics, and the distinct `place_id`s of `indicators/coverage.parquet`
     (read with hyparquet; its `place_name` names the places in `changes`);
   - Atlas: the `child` links of `atlas/catalog.json` (collections);
   - `changes`: the newest five entries of `indicators/feeds/all.xml` and `indicators/changes/latest.json`'s
@@ -70,11 +70,11 @@ list (the changes are on `/alerts/` and in the feeds).
 - **Fallback.** `data/counts.json` is committed: if the bucket does not answer, the script keeps it (the last good
   numbers) and prints a warning annotation, so the build never fails on the bucket. Refresh it locally with
   `npm run counts` and commit when you like; CI does not commit it.
-- **Fresh.** `deploy.yml` also runs daily (15:17 UTC, after the indicators' daily check), so the numbers are a day old at
+- **Fresh.** `deploy.yml` also runs daily (15:17 UTC, after the Dashboards' daily check), so the numbers are a day old at
   most.
 - **Example links** (Ben 2026-10-23: the map features must be findable without asking): one "Try:" line under each door
   and the `/docs/` "Maps" section come from **`data/examples.json`** (`doors.places|indicators|atlas`, and `maps`, the
-  five views of the Reports app's Help (the indicators repo) -> Try these, `viewer/src/lib/tryThese.ts` there: change both together).
+  five views of the Dashboards app's Help (the dashboards repo) -> Try these, `viewer/src/lib/tryThese.ts` there: change both together).
   `scripts/examples.test.mjs` (in `npm test`) checks the shape and that every link answers 200 (skipped with
   `OM_OFFLINE=1` or when oceanmetrics.io cannot be reached).
 - **Icons** come from the published `static/brand/v1/icons/icons.css`: `layouts/partials/om-icons-css.html` cuts the few
@@ -85,7 +85,7 @@ list (the changes are on `/alerts/` and in the feeds).
 
 ## Alerts (`/alerts/`)
 
-Email alerts and Atom feeds for the indicators' changes. The pages are static; `static/js/alerts.js` posts to the
+Email alerts and Atom feeds for the metrics' changes. The pages are static; `static/js/alerts.js` posts to the
 om-alerts Worker (platform `workers/alerts`). Site params in `hugo.yaml`: `alerts_api` (the Worker URL; workers.dev
 now, `https://alerts.oceanmetrics.io` once the zone is active) and `turnstile_site_key` (the public key; the widget
 renders only when it is set). Pages: `/alerts/` (form + feeds), `/alerts/confirm/#t=` (a button POSTs the token),
@@ -192,7 +192,7 @@ The header is the shared bar of `@oceanmetrics/nav` (pinned in `package.json`; `
 `assets/om-nav` and `layouts/partials/header.html` bundles it with `js.Build`). The items are the three doors and Data, "What
 changed" and Docs, then `menu.main` from `hugo.yaml` and GitHub (`params.github`); the theme toggle
 (`data-theme-toggle`, `static/js/theme.js`) and "Work with me" sit in the bar's slot. It collapses below 1100 px.
-`scripts/check_links.py` reads the bar's `items`; the doors (`/places/`, `/indicators/`, `/atlas/`) are other apps and
+`scripts/check_links.py` reads the bar's `items`; the doors (`/places/`, `/dashboards/`, `/atlas/`) are other apps and
 are listed in `scripts/linkcheck_allow.txt`.
 
 ## Analytics

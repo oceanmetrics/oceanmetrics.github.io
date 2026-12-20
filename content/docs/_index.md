@@ -7,8 +7,8 @@ layout: docs
 place:
   title: The Place page, in three lines
   lines:
-    - One address per place. Every place in the gazetteer has a page at <code>/places/p/&lt;id&gt;/</code>, built from the same stable identifier that the catalogs and the indicators use.
-    - The page holds the map with the place outlined, the layers that cover it, its metadata, licence, attribution and citation, and downloads. Indicator cards and the atlas layers for the place join it in the build weeks to 2026-12-10.
+    - One address per place. Every place in the gazetteer has a page at <code>/places/p/&lt;id&gt;/</code>, built from the same stable identifier that the catalogs and the metrics use.
+    - The page holds the map with the place outlined, the layers that cover it, its metadata, licence, attribution and citation, and downloads. Metric cards and the atlas layers for the place join it in the build weeks to 2026-12-10.
     - 'Example: the Channel Islands National Marine Sanctuary (CINMS, id <code>NMS:CINMS</code>) lives at <code>/places/p/NMS:CINMS/</code>.'
   example: https://oceanmetrics.io/places/p/NMS:CINMS/
   example_label: Open the CINMS page
@@ -21,13 +21,13 @@ apps:
     folder_label: web/docs
     live: https://oceanmetrics.io/places/docs/
     live_label: Docs page (STAC, layers.json, URL grammar, DuckDB, Python and R recipes)
-  - name: Reports
-    what: Many places and many indicators in one view, as a matrix, a map or a report to save, share, embed and watch. (The address stays /indicators/.)
-    app: https://oceanmetrics.io/indicators/
-    readme: https://github.com/oceanmetrics/indicators#readme
-    folder: https://github.com/oceanmetrics/indicators/tree/main/docs
+  - name: Dashboards
+    what: Many places and many metrics in one view, as a matrix, a map or a report to save, share, embed and watch. (It was called Indicators, then Reports; the old address forwards here.)
+    app: https://oceanmetrics.io/dashboards/
+    readme: https://github.com/oceanmetrics/dashboards#readme
+    folder: https://github.com/oceanmetrics/dashboards/tree/main/docs
     folder_label: docs
-    note: No docs page of its own. One place with its own indicators is its page in Places. The Help menu in the app explains how to read a cell, lists the keyboard shortcuts and five views to try (the Maps section above); the README holds the rest.
+    note: No docs page of its own. One place with everything measured there is its page in Places. The Help menu in the app explains how to read a cell, lists the keyboard shortcuts and five views to try (the Maps section above); the README holds the rest.
   - name: Atlas
     what: The layer browser, one codebase with a skin per organization.
     app: https://oceanmetrics.io/atlas/
@@ -49,6 +49,13 @@ more:
     readme: https://github.com/oceanmetrics/workflows#readme
   - name: Platform packages (npm)
     readme: https://github.com/oceanmetrics/platform#readme
+metric:
+  title: Metric or indicator?
+  lines:
+    - A <strong>metric</strong> is one dataset summarised over one place, through time, such as sea surface temperature in the Florida Keys National Marine Sanctuary as a monthly mean. Dashboards shows metrics.
+    - An <strong>indicator</strong> is a measure that a group has vetted. It may combine several datasets, calculations and reference points. A metric is not an indicator in that sense.
+    - When Ocean Metrics shows an indicator that someone else defined, such as a UN SDG indicator or an ONMS condition report indicator, it keeps their word and says whose it is.
+    - Some published file names still say indicators, for example <code>storage.oceanmetrics.io/indicators/indicators.json</code>. They keep their names so that links and programs keep working.
 catalogs:
   intro: The catalogs are static files on <code>storage.oceanmetrics.io</code>, served from Cloudflare R2 since the storage cutover of 2026-10-23, with CORS open and range requests answered, so a browser, DuckDB or a STAC client reads them where they are.
   rows:
@@ -56,9 +63,9 @@ catalogs:
       file: layers.json
       what: One row per map layer. Schema <a href="/schemas/">places-layers</a>.
       url: https://storage.oceanmetrics.io/gazetteer/index/layers.json
-    - name: Indicators
+    - name: Metrics
       file: indicators.json
-      what: The indicator manifest the Reports app reads.
+      what: The metrics manifest the Dashboards app reads. The file keeps its published name, indicators.json.
       url: https://storage.oceanmetrics.io/indicators/indicators.json
     - name: Atlas
       file: catalog.json

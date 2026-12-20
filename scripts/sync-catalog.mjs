@@ -44,15 +44,15 @@ export const FAMILIES = [
   { id: 'statistics', label: 'Place statistics',         what: 'Statistics of the grids over the places, computed ahead and stored as Parquet.' },
   { id: 'raster',     label: 'Rasters',                  what: 'Cloud-optimized GeoTIFFs: daily sea surface temperature around the sanctuaries and its climatologies.' },
   { id: 'table',      label: 'Observation tables',       what: 'Tables of observations, served by ERDDAP.' },
-  { id: 'hex',        label: 'Hexagon layers (H3)',      what: 'Indicators on the H3 hexagon grid.' },
+  { id: 'hex',        label: 'Hexagon layers (H3)',      what: 'Metrics on the H3 hexagon grid.' },
   { id: 'species',    label: 'Species and biodiversity', what: 'Species distributions and biodiversity layers drawn by the Atlas.' },
-  { id: 'source',     label: 'Indicator sources',        what: 'Datasets the indicators in Reports are computed from. The indicators manifest describes them; they have no STAC collection of their own yet.' },
+  { id: 'source',     label: 'Metric sources',           what: 'Datasets the metrics in Dashboards are computed from. The metrics manifest describes them; they have no STAC collection of their own yet.' },
 ]
 
 /** the apps that draw a collection, and their addresses (absolute: they are other apps, deployed apart from this site) */
 export const APPS = {
   places:  { label: 'Places',  base: 'https://oceanmetrics.io/places/' },
-  reports: { label: 'Reports', base: 'https://oceanmetrics.io/indicators/' },
+  reports: { label: 'Dashboards', base: 'https://oceanmetrics.io/dashboards/' },
   atlas:   { label: 'Atlas',   base: 'https://oceanmetrics.io/atlas/' },
   erddapPlaces: { label: 'erddap-places', base: 'https://oceanmetrics.io/erddap-places/' },
 }
@@ -251,7 +251,7 @@ export function appOf({ family, path, id, linked = false, indicatorsHref = null 
 }
 
 /**
- * the Reports link that selects a set of indicators: whole series as `series:<id>`, the rest by id
+ * the Dashboards link that selects a set of metrics: whole series as `series:<id>`, the rest by id
  * (`indicators` is the manifest's list; `ids` the ones to select)
  */
 export function reportsHref(ids, indicators) {
@@ -453,7 +453,7 @@ export function rowFromManifestDataset({ dataset, ind, indicators, host, manifes
   const via = str(dataset.via)
   const row = {
     path, id, stac_id: null, title: str(dataset.title) || id,
-    summary: `${str(dataset.title) || id}: the source of ${ind.length} indicator${ind.length === 1 ? '' : 's'} in Reports.`,
+    summary: `${str(dataset.title) || id}: the source of ${ind.length} metric${ind.length === 1 ? '' : 's'} in Dashboards.`,
     description: null, family: 'source', providers, provider: primaryProvider(providers), contacts: [],
     license: licenseOf(dataset.license, { url: str(dataset.license_url) || null }),
     citation: str(dataset.citation) || null, doi: doiUrl(dataset.doi), references: [],

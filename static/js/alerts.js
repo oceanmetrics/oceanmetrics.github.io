@@ -155,10 +155,10 @@ export function updateBody(token, id, kinds, cadence) {
   return { ok: true, body: manageBody(token, 'update', { id, kinds: ks, cadence: cadence === 'weekly' ? 'weekly' : 'daily' }) }
 }
 
-/** a subscription's rules in words: places and indicators, includes and excludes */
+/** a subscription's rules in words: places and metrics, includes and excludes */
 export function describeRules(r) {
   const part = (label, x) => `${label}: ${(x?.include ?? []).join(', ') || 'none'}${x?.exclude?.length ? ` except ${x.exclude.join(', ')}` : ''}`
-  return `${part('places', r?.places)}; ${part('indicators', r?.indicators)}`
+  return `${part('places', r?.places)}; ${part('metrics', r?.indicators)}`
 }
 
 /** the whole sentence a subscription is shown with on the manage page */
@@ -212,7 +212,7 @@ function initForm() {
     const dl = $('place-list')
     for (const f of ix?.feeds ?? []) {
       if (f.kind !== 'place') continue
-      const name = String(f.title ?? '').replace(/^Ocean Metrics indicators:\s*/, '')
+      const name = String(f.title ?? '').replace(/^Ocean Metrics (?:indicators|metrics):\s*/, '')
       names.set(f.id, name)
       dl.append(Object.assign(document.createElement('option'), { value: f.id, label: name }))
     }
