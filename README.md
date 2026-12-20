@@ -155,10 +155,41 @@ Every JSON Schema `$id` in `oceanmetrics/platform` `packages/catalog/schemas/` i
 - `/docs/` is `content/docs/_index.md` (front matter: the Place page lines, the apps, the catalog entry points)
   rendered by `layouts/docs/list.html`. Edit the front matter when an app gains or loses a docs page.
 
+## Data (`/data/`)
+
+The collections catalog, step 1: a page for every collection (dataset) Ocean Metrics publishes or draws, and a list with
+search, so a reader can find what a layer is, how to cite it and under what licence without opening an app.
+
+- **Sync.** `scripts/sync-catalog.mjs` (`npm run catalog`; run by `deploy.yml` before `hugo`, after the counts) reads the
+  published catalogs from the storage host by GET, through the same host rule as the counts (`OM_STORAGE`, else
+  `storage.oceanmetrics.io`; the retired S3 bucket is refused): `gazetteer/catalog.json` and its children,
+  `gazetteer/index/layers.json`, `atlas/catalog.json` and its children on the host, `obis-h3/collection.json` and
+  `indicators/indicators.json` (the datasets with no STAC of their own get a row from the manifest). It writes
+  `data/catalog.json`: one normalised row per collection, one row per line (title, family, providers, licence and its
+  class, citation, DOI, keywords, extent, variables with units, update date, version, counts, the STAC address, the app
+  that opens it, `download`, `hosting`, the fields the record does not state, and the page's JSON-LD).
+- **Committed, like `data/counts.json`.** The file in the repo is the last good catalog: if the host does not answer, the
+  build keeps it with a warning. The daily deploy refreshes it, so pages are a day old at most; refresh locally with
+  `npm run catalog` and commit when you like.
+- **Rules** (pure functions, `scripts/catalog.test.mjs` in `npm test`, fixtures in `scripts/fixtures/catalog/`): one row per
+  canonical address (the OBIS H3 collection is a child of the Atlas and read directly: one page); the page path is the
+  store path without `collection.json`, lower-cased by Hugo (`/data/gazetteer/erddap/jplmursst41mday/`); a collection on
+  another host is never fetched and is filed under that host's name, marked linked; a link, `layers.json` row or document
+  marked `restricted`, `unlisted` or `private`, or under `atlas-restricted/`, is never read and never listed;
+  `download: false` (in `layers.json`, the manifest, `gazetteer:download` or `om:download`) leaves no file address in the
+  row, so the page has none; the legacy `places` collection is listed on `noaa_sanctuaries`' page as another name for it
+  (`ALIASES`, or a `successor-version` link); contacts keep name and roles, never an email.
+- **Pages.** `content/data/_content.gotmpl` (a Hugo content adapter) makes one page per row; `layouts/data/list.html` is
+  the list, grouped by family, readable without JavaScript; `layouts/data/single.html` is a collection page (title and
+  meta, notices, description, Cite, What is in it, Use it, Providers; "not stated" where the record is silent);
+  `layouts/partials/head.html` writes the row's schema.org `Dataset`. `static/js/data.js` (no dependency) filters the
+  list as one types and by facet, with the state in the URL (`/data/?q=sst&family=grid&licence=open&doi=1&files=1`), and
+  copies a citation. `scripts/check_links.py` checks every internal link of the pages.
+
 ## Navigation bar (`<om-nav>`)
 
 The header is the shared bar of `@oceanmetrics/nav` (pinned in `package.json`; `hugo.yaml` mounts its `dist/` as
-`assets/om-nav` and `layouts/partials/header.html` bundles it with `js.Build`). The items are the three doors, "What
+`assets/om-nav` and `layouts/partials/header.html` bundles it with `js.Build`). The items are the three doors and Data, "What
 changed" and Docs, then `menu.main` from `hugo.yaml` and GitHub (`params.github`); the theme toggle
 (`data-theme-toggle`, `static/js/theme.js`) and "Work with me" sit in the bar's slot. It collapses below 1100 px.
 `scripts/check_links.py` reads the bar's `items`; the doors (`/places/`, `/indicators/`, `/atlas/`) are other apps and

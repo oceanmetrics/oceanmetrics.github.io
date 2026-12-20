@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f4fafb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a2831" media="(prefers-color-scheme: dark)">
 <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-{{ $desc := or .Description .Summary site.Params.description }}
+{{ $desc := or .Description .Params.description .Summary site.Params.description }}
 <meta name="description" content="{{ $desc }}">
 {{ if eq .Section "alerts" }}
 <meta name="om-alerts-api" content="{{ site.Params.alerts_api }}">
@@ -21,6 +21,8 @@
 <meta property="og:url" content="{{ .Permalink }}">
 {{ with (.Params.image | default site.Params.heroImage) }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 <meta name="twitter:card" content="summary_large_image">
+{{/* a collection page (/data/<path>/): schema.org Dataset, built with the row by scripts/sync-catalog.mjs (jsonLd) */}}
+{{ with .Params.row }}{{ with .jsonld }}<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>{{ end }}{{ end }}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

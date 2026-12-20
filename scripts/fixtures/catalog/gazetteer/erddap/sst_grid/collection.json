@@ -1,0 +1,6 @@
+{"type":"Collection","id":"erddap/sst_grid","stac_version":"1.1.0","title":"SST grid","description":"Monthly sea surface temperature.","license":"CC0-1.0",
+ "providers":[{"name":"NASA JPL PO.DAAC","roles":["producer","licensor"]},{"name":"Ocean Metrics LLC","roles":["host"]}],
+ "extent":{"spatial":{"bbox":[[-180,-90,180,90]]},"temporal":{"interval":[["2002-06-16T00:00:00Z","2026-09-16T00:00:00Z"]]}},"updated":"2026-10-07T00:00:00Z",
+ "cube:dimensions":{"time":{"type":"temporal","step":"P1M"}},"cube:variables":{"sst":{"type":"data","unit":"degree_C","description":"Sea surface temperature"}},
+ "erddap:protocol":"griddap","links":[],
+ "assets":{"griddap":{"href":"https://erddap.example.org/erddap/griddap/sst_grid.parquet?{variable}[({t0}):1:({t1})]","type":"application/vnd.apache.parquet","roles":["data","external"]}}}

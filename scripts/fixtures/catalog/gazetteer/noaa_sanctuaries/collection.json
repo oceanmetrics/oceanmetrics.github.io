@@ -1,0 +1,9 @@
+{"type":"Collection","id":"noaa_sanctuaries","stac_version":"1.1.0","title":"NOAA National Marine Sanctuaries","description":"The 18 sites of the U.S. National Marine Sanctuary System. Second sentence.","license":"CC-PDDC",
+ "providers":[{"name":"NOAA Office of National Marine Sanctuaries (ONMS)","roles":["producer","licensor"],"url":"https://sanctuaries.noaa.gov"},{"name":"Ocean Metrics LLC","roles":["processor","host"],"url":"https://oceanmetrics.io"}],
+ "extent":{"spatial":{"bbox":[[177.8,-15.4,-70.0,48.5]]},"temporal":{"interval":[[null,null]]}},
+ "updated":"2026-12-19T19:54:33Z","geoparquet:feature_count":18,"gazetteer:cadence":"monthly",
+ "table:columns":[{"name":"place_id","type":"string","description":"ONMS:<code>"},{"name":"area_km2","type":"double","unit":"km2","description":"area"}],
+ "links":[{"rel":"license","href":"https://www.copyright.gov/title17/92chap1.html#105"},{"rel":"via","href":"https://sanctuaries.noaa.gov/library/imast_gis.html","title":"Upstream publisher page"}],
+ "assets":{"places":{"href":"./places.parquet","type":"application/vnd.apache.parquet","file:size":5300000,"roles":["data"]},
+  "places-tiles":{"href":"./places.pmtiles","type":"application/vnd.pmtiles","file:size":3200000,"roles":["tiles"]},
+  "provenance":{"href":"./provenance.json","type":"application/json","roles":["metadata"]}}}

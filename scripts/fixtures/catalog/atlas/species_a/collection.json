@@ -1,0 +1,9 @@
+{"type":"Collection","id":"species_a","stac_version":"1.1.0","title":"Species A","description":"A species layer.","license":"CC-BY-NC-3.0","version":"1.0.0",
+ "sci:citation":"Someone (2026) Species A, version 1.0.0.","sci:doi":"doi:10.1234/abc.5",
+ "keywords":["species","habitat"],
+ "providers":[{"name":"AquaMaps","roles":["producer","licensor"]}],
+ "contacts":[{"name":"A. Person","emails":[{"value":"someone@example.org"}],"phones":[{"value":"+1 555 0100"}],"roles":["pointOfContact"]}],
+ "extent":{"spatial":{"bbox":[[-180,-90,180,90]]},"temporal":{"interval":[["2019-10-01T00:00:00Z","2019-10-01T00:00:00Z"]]}},"updated":"2026-10-16T12:48:12Z",
+ "sdm:value_unit":"score","sdm:response_type":"mixed",
+ "links":[{"rel":"license","href":"https://creativecommons.org/licenses/by-nc/3.0/"}],
+ "assets":{"score":{"href":"./score.tif","type":"image/tiff; application=geotiff; profile=cloud-optimized","file:size":7082279,"roles":["data"]},"thumbnail":{"href":"./thumbnail.png","type":"image/png","roles":["thumbnail"]}}}

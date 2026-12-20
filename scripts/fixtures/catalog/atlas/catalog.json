@@ -1,0 +1,6 @@
+{"type":"Catalog","id":"atlas","stac_version":"1.1.0","description":"fixture atlas","links":[
+ {"rel":"child","href":"./species_a/collection.json","title":"Species A"},
+ {"rel":"child","href":"https://storage.oceanmetrics.io/obis-h3/collection.json","title":"OBIS on H3"},
+ {"rel":"child","href":"../atlas-restricted/01ABCDEF/collection.json","title":"Restricted thing"},
+ {"rel":"child","href":"./unlisted_b/collection.json","title":"Unlisted B","atlas:access":"unlisted"},
+ {"rel":"child","href":"https://file.example.org/stac/v7/thing/collection.json","title":"Linked thing"}]}
