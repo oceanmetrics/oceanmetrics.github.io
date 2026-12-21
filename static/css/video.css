@@ -30,9 +30,13 @@
 
 /* the dialog the card's poster opens: the film nearly full screen, a bar with its title and a close button above,
    and the link to its page below. Width is the smaller of the viewport's width and what its height allows at 16:9 */
-.video-modal{ width:min(94vw, calc((92vh - 7rem) * 16 / 9)); max-width:none; max-height:none; padding:0; border:0;
-  background:transparent; color:#fff; overflow:visible; }
-.video-modal::backdrop{ background:rgba(4,18,23,.86); }
+.video-modal{ width:min(94vw, calc((92vh - 7rem) * 16 / 9)); max-width:none; max-height:none; box-sizing:border-box;
+  padding:var(--space-3); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius-lg);
+  background:#071c22; color:#fff; overflow:visible; }
+/* the page behind must not read through (iOS Safari drew the front page's text around the title row): a near-opaque
+   backdrop, blurred where supported, and a solid ground on the dialog itself */
+.video-modal::backdrop{ background:rgba(4,18,23,.95); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+@media (max-width:560px){ .video-modal{ width:100vw; max-width:100vw; padding:var(--space-3) var(--space-2); border-radius:0; border-width:1px 0; } }
 html.film-modal-open{ overflow:hidden; }
 @media (prefers-reduced-motion:no-preference){
   .video-modal[open]{ animation:film-modal-in var(--dur-base, 200ms) var(--ease-out, ease-out); }
