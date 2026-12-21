@@ -1,0 +1,8 @@
+{{- /* the addresses of a film page's files, from its one `film` name (content/videos/*.md):
+       the mp4 on the media host (params.media, else params.storage), the poster and captions from this repo */ -}}
+{{- $base := strings.TrimSuffix "/" (site.Params.media | default site.Params.storage) -}}
+{{- $dir := printf "videos/%s/" .File.ContentBaseName -}}
+{{- return dict
+  "mp4"    (printf "%s/%s%s.mp4" $base $dir .Params.film)
+  "poster" (printf "%s%s_poster.jpg" $dir .Params.film | relURL)
+  "vtt"    (printf "%s%s.vtt" $dir .Params.film | relURL) -}}

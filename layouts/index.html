@@ -44,6 +44,9 @@
           <span class="eyebrow eyebrow--rule">{{ site.Params.platformEyebrow }}</span>
           <h2>{{ site.Params.platformHeadline }}</h2>
         </div>
+        {{/* the three-minute tour of the platform (content/videos/intro.md): a poster card in the heading's right-hand
+             slot, where other bands keep their "All …" button */}}
+        {{ partial "video-card.html" (site.GetPage "/videos/intro") }}
       </div>
       <ul class="doors">
         <li><a class="door" href="{{ $site }}places/">
@@ -167,3 +170,4 @@
   </section>
 </main>
 {{ end }}
+{{ define "scripts" }}<script src="{{ "js/video.js" | relURL }}" defer></script>{{ end }}

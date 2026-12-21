@@ -1,0 +1,76 @@
+/* =========================================================================
+   VIDEOS: the front page's tour card and a film's own page (/videos/<name>/)
+   ========================================================================= */
+
+/* the card: poster with a play mark beside two lines; flat at rest, lifts on hover like a door */
+.video-card{ display:flex; align-items:center; gap:var(--space-4); max-width:440px; padding:var(--space-3);
+  background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-lg); color:var(--text-body);
+  transition:border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.video-card:hover{ border-color:var(--accent); box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.video-card a{ text-decoration:none; color:inherit; }
+.video-card a:focus-visible{ outline:none; box-shadow:var(--shadow-focus); border-radius:var(--radius-md); }
+.video-card__thumb{ position:relative; display:block; flex:0 0 168px; aspect-ratio:16 / 9; border-radius:var(--radius-md); overflow:hidden;
+  background:var(--bg-page); border:1px solid var(--border); }
+.video-card__thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
+/* the play mark sits in the lower left, clear of the face on the title-card poster */
+.video-card__play{ position:absolute; left:.4rem; bottom:.4rem; width:2rem; height:2rem;
+  display:grid; place-items:center; border-radius:50%; background:rgba(8,33,41,.72); color:#fff; font-size:.75rem;
+  box-shadow:0 2px 10px rgba(8,33,41,.25); transition:background var(--dur-base) var(--ease-out); }
+.video-card__play i{ margin-left:.15em; }
+.video-card__thumb:hover .video-card__play, .video-card__thumb:focus-visible .video-card__play{ background:var(--brand); }
+.video-card__text:hover .video-card__name{ color:var(--brand-text); }
+.video-card__len{ position:absolute; right:.4rem; bottom:.4rem; padding:.1em .45em; border-radius:var(--radius-xs, 3px);
+  background:rgba(8,33,41,.78); color:#fff; font-family:var(--font-mono); font-size:var(--text-xs); letter-spacing:.04em; }
+.video-card__text{ display:flex; flex-direction:column; gap:var(--space-1); }
+.video-card__name{ font:var(--type-card); font-size:1.05rem; color:var(--text-heading); }
+.video-card__what{ font:var(--type-small); color:var(--text-muted); }
+.section-head .video-card{ align-self:flex-end; }
+@media (max-width:560px){ .video-card{ max-width:none; width:100%; } .video-card__thumb{ flex-basis:132px; } }
+@media (prefers-reduced-motion:reduce){ .video-card, .video-card:hover{ transition:none; transform:none; } }
+
+/* the dialog the card's poster opens: the film nearly full screen, a bar with its title and a close button above,
+   and the link to its page below. Width is the smaller of the viewport's width and what its height allows at 16:9 */
+.video-modal{ width:min(94vw, calc((92vh - 7rem) * 16 / 9)); max-width:none; max-height:none; padding:0; border:0;
+  background:transparent; color:#fff; overflow:visible; }
+.video-modal::backdrop{ background:rgba(4,18,23,.86); }
+html.film-modal-open{ overflow:hidden; }
+@media (prefers-reduced-motion:no-preference){
+  .video-modal[open]{ animation:film-modal-in var(--dur-base, 200ms) var(--ease-out, ease-out); }
+  @keyframes film-modal-in{ from{ opacity:0; transform:scale(.98); } to{ opacity:1; transform:none; } }
+}
+.video-modal__bar{ display:flex; justify-content:space-between; align-items:center; gap:var(--space-4); padding:0 0 var(--space-2); }
+.video-modal__title{ font:var(--type-card); font-size:1.05rem; color:#fff; }
+.video-modal__close{ width:2.4rem; height:2.4rem; display:grid; place-items:center; border:1px solid rgba(255,255,255,.35);
+  border-radius:50%; background:transparent; color:#fff; font-size:1.1rem; cursor:pointer; }
+.video-modal__close:hover{ background:rgba(255,255,255,.12); }
+.video-modal__close:focus-visible{ outline:none; box-shadow:var(--shadow-focus); }
+.video-modal__frame{ aspect-ratio:16 / 9; border-radius:var(--radius-md); overflow:hidden; background:#000; box-shadow:0 30px 70px rgba(0,0,0,.45); }
+.video-modal__frame video{ display:block; width:100%; height:100%; }
+.video-modal__page{ display:inline-flex; align-items:center; gap:.5em; margin-top:var(--space-3); font:var(--type-small); color:#86d6e5; }
+.video-modal__page:hover{ color:#fff; }
+.video-modal__page:focus-visible{ outline:none; box-shadow:var(--shadow-focus); border-radius:var(--radius-sm); }
+
+/* the film's page */
+.video-page__body{ max-width:960px; }
+.video-figure{ margin:0 0 var(--space-7); }
+.video-frame{ aspect-ratio:16 / 9; border-radius:var(--radius-lg); overflow:hidden; background:#000;
+  border:1px solid var(--border); box-shadow:var(--shadow-md); }
+.video-frame video{ display:block; width:100%; height:100%; }
+.video-frame video:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
+.video-figure figcaption{ margin-top:var(--space-3); font:var(--type-small); color:var(--text-muted); }
+.video-page__cols{ display:grid; grid-template-columns:3fr 2fr; gap:var(--space-7); margin-bottom:var(--space-6); }
+@media (max-width:760px){ .video-page__cols{ grid-template-columns:1fr; gap:var(--space-5); } }
+.video-page__h{ font:var(--type-h3); margin:0 0 var(--space-2); }
+.video-page__note{ margin:0 0 var(--space-3); font:var(--type-small); color:var(--text-muted); }
+.video-chapters{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--space-2); }
+.video-chapters li{ display:flex; gap:var(--space-3); align-items:baseline; font:var(--type-small); color:var(--text-body); }
+.video-chapters__t{ flex:0 0 auto; min-width:3.6em; padding:.2em .5em; border:1px solid var(--border); border-radius:var(--radius-sm);
+  background:var(--bg-surface); color:var(--brand-text); font-family:var(--font-mono); font-size:var(--text-xs);
+  cursor:pointer; text-align:center; }
+.video-chapters__t:hover{ border-color:var(--accent); }
+.video-chapters__t:focus-visible{ outline:none; box-shadow:var(--shadow-focus); border-color:var(--accent); }
+.video-links{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--space-2); font:var(--type-small); }
+.video-links i{ font-size:.8em; color:var(--accent); }
+.video-transcript{ border-top:1px solid var(--border); padding-top:var(--space-4); }
+.video-transcript summary{ cursor:pointer; font:var(--type-h3); color:var(--text-heading); }
+.video-transcript .article{ max-width:70ch; margin:var(--space-4) 0 0; padding:0; }

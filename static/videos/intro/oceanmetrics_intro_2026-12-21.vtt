@@ -1,0 +1,162 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.860
+Hi, I'm Ben Best, a marine data
+scientist at Ocean Metrics.
+
+00:00:04.860 --> 00:00:09.260
+Sanctuary managers, scientists and
+the public ask a simple question:
+
+00:00:09.260 --> 00:00:11.820
+how is the ocean doing at this
+place, and how do we know?
+
+00:00:12.430 --> 00:00:16.240
+The answers exist, but they're
+scattered across satellites, models,
+
+00:00:16.240 --> 00:00:19.620
+surveys, each with its own
+server, format and units.
+
+00:00:20.460 --> 00:00:25.500
+With colleagues across MBON, IOOS, NOAA
+and BOEM, we published a paper called
+
+00:00:25.500 --> 00:00:28.980
+Coding Ocean Indicators in
+Progress in Physical Geography.
+
+00:00:29.600 --> 00:00:32.040
+It splits every indicator into four parts:
+
+00:00:32.040 --> 00:00:34.980
+a place, a dataset, a
+method and a delivery.
+
+00:00:34.980 --> 00:00:39.110
+Ocean Metrics is that
+pattern, built as open code.
+
+00:00:39.720 --> 00:00:43.680
+It comes as four tools: Places,
+Dashboards, Atlas and Data.
+
+00:00:44.690 --> 00:00:50.170
+Places is a gazetteer of nearly fifty
+thousand places, in fifty-two layers:
+
+00:00:50.170 --> 00:00:54.910
+sanctuaries, exclusive economic zones,
+lease areas, ecoregions and more.
+
+00:00:55.550 --> 00:00:59.630
+Search for the Florida Keys, and
+the sanctuary has its own page.
+
+00:00:59.630 --> 00:01:04.790
+Put a layer under the map: here, daily
+sea surface temperature from Coral Reef
+
+00:01:04.790 --> 00:01:05.240
+Watch.
+
+00:01:05.630 --> 00:01:09.970
+Below the map are its metrics, each
+above, within or below the place's own
+
+00:01:09.970 --> 00:01:13.910
+record, with its trend and
+the date of its newest data.
+
+00:01:14.860 --> 00:01:18.010
+Dashboards put places and
+metrics side by side:
+
+00:01:18.010 --> 00:01:22.870
+here, all eighteen national marine
+sanctuaries, with metrics grouped like their
+
+00:01:22.870 --> 00:01:23.900
+condition reports.
+
+00:01:24.230 --> 00:01:28.430
+The same choice becomes
+a map. Then versus now:
+
+00:01:28.430 --> 00:01:34.600
+Florida Keys sea temperature in
+July 2016 against July 2024.
+
+00:01:35.250 --> 00:01:40.450
+Or a report. Every plot has
+axes, units and its periods:
+
+00:01:40.450 --> 00:01:45.290
+the last five years against the long-term
+mean, plus or minus one standard
+
+00:01:45.290 --> 00:01:46.030
+deviation.
+
+00:01:46.680 --> 00:01:50.610
+Every number carries its citation
+and a way to reproduce it.
+
+00:01:50.610 --> 00:01:57.210
+Export the report as HTML, Word or PDF,
+with the QR code back to the live view,
+
+00:01:57.210 --> 00:01:59.200
+or watch these places by email.
+
+00:02:00.130 --> 00:02:05.090
+The Atlas shows what lives there: fourteen
+collections of species and biodiversity
+
+00:02:05.090 --> 00:02:08.400
+maps, like OBIS species
+richness on the globe.
+
+00:02:09.070 --> 00:02:15.010
+Or the MBON BioTrack indicators from
+acoustic telemetry, with the citation,
+
+00:02:15.010 --> 00:02:18.900
+license and funders beside the map,
+so credit travels with the data.
+
+00:02:19.900 --> 00:02:24.140
+Species distribution models are
+shared through the STAC-SDM,
+
+00:02:24.140 --> 00:02:28.600
+spatio-temporal asset catalog species
+distribution model, standard,
+
+00:02:28.600 --> 00:02:31.590
+which also serves BOEM's
+Marine Sensitivity Toolkit.
+
+00:02:32.560 --> 00:02:37.860
+Data lists all ninety-four collections
+behind these tools, each with its source,
+
+00:02:37.860 --> 00:02:39.300
+citation and license.
+
+00:02:39.760 --> 00:02:44.080
+There is no database server. It is
+all open, cloud-optimized files,
+
+00:02:44.080 --> 00:02:46.560
+and every line of code is on GitHub.
+
+00:02:47.510 --> 00:02:50.610
+So pick your place, build a
+dashboard, and share the report.
+
+00:02:51.010 --> 00:02:54.770
+Then tell us which place or metric
+to add next, at oceanmetrics.io.
