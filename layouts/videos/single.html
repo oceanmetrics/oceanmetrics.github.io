@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ $src := partial "video-src.html" . }}
+<main class="video-page">
+  <section class="page-header">
+    <div class="page-header__inner">
+      <span class="eyebrow eyebrow--rule eyebrow--ondark">Video · {{ .Params.duration }} · recorded {{ (time.AsTime .Params.recorded).Format "2 January 2006" }}</span>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="page-header__lead">{{ . }}</p>{{ end }}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container video-page__body">
+      <figure class="video-figure">
+        <div class="video-frame">
+          <video id="film" controls playsinline preload="metadata" poster="{{ $src.poster }}">
+            <source src="{{ $src.mp4 }}" type="video/mp4">
+            <track kind="captions" src="{{ $src.vtt }}" srclang="en" label="English" default>
+          </video>
+        </div>
+        <figcaption>{{ .Params.duration }}, with captions. If the player does not load,
+          <a href="{{ $src.mp4 }}">open the video file</a>{{ with .Params.size }} ({{ . }}){{ end }}.</figcaption>
+      </figure>
+
+      <div class="video-page__cols">
+        <div>
+          <h2 class="video-page__h">In the video</h2>
+          <p class="video-page__note">Select a time to jump to that part.</p>
+          <ol class="video-chapters">
+            {{ range .Params.chapters }}
+              <li><button type="button" class="video-chapters__t" data-t="{{ .t }}">{{ printf "%d:%02d" (div .t 60) (mod .t 60) }}</button><span>{{ .label }}</span></li>
+            {{ end }}
+          </ol>
+        </div>
+        {{ with .Params.links }}
+        <div>
+          <h2 class="video-page__h">Links</h2>
+          <ul class="video-links">
+            {{ range . }}<li><a href="{{ .url }}"><i class="fas fa-arrow-right" aria-hidden="true"></i> {{ .label }}</a></li>{{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      </div>
+
+      <details class="video-transcript" id="transcript">
+        <summary>Transcript</summary>
+        <div class="article">{{ .Content }}</div>
+      </details>
+    </div>
+  </section>
+</main>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/video.js" | relURL }}" defer></script>{{ end }}

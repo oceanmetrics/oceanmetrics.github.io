@@ -30,3 +30,7 @@ __pycache__/
 node_modules/
 /static/schemas/
 /data/schemas.json
+
+# a film served locally for the preview only (hugo server with HUGOxPARAMSxMEDIA=/_local): never committed; the
+# published mp4 lives on the storage host (content/videos/*.md, `film`)
+/static/_local/

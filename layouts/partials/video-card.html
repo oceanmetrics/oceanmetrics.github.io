@@ -1,0 +1,16 @@
+{{- /* a film as a small card: its poster with a play mark, its title and length, linking to its page.
+       On the front page it sits in the platform band's heading, beside "Ocean metrics for any place". */ -}}
+{{- with . -}}
+{{- $src := partial "video-src.html" . -}}
+<a class="video-card" href="{{ .RelPermalink }}">
+  <span class="video-card__thumb">
+    <img src="{{ $src.poster }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="video-card__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+    <span class="video-card__len">{{ .Params.duration }}</span>
+  </span>
+  <span class="video-card__text">
+    <span class="video-card__name">Watch the three-minute tour</span>
+    <span class="video-card__what">Places, Dashboards, Atlas and Data, with captions and a transcript</span>
+  </span>
+</a>
+{{- end -}}
