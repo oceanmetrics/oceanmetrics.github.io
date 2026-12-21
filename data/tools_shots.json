@@ -1,218 +1,218 @@
 {
  "calcofi-docs": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-12-15T01:27:43Z"
  },
  "calcofi-erddap": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "calcofi-io": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-11-30T19:03:00Z"
  },
  "calcofi-stac": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
-  "taken": "2026-10-26T12:55:22Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "calcofi-workflows": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
-  "taken": "2026-12-15T01:27:43Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "calcofi4db": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "calcofi4py": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
-  "taken": "2026-10-19T13:06:06Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "calcofi4r": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
-  "taken": "2026-12-15T01:27:43Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "ctd-transects": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-11-09T16:09:44Z"
  },
  "ctd-viz": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-11-23T17:59:35Z"
  },
  "db-query": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-12-15T01:27:43Z"
  },
  "db-schema": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
-  "taken": "2026-12-15T01:27:43Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "erddap-places": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
-  "taken": "2026-10-26T12:55:22Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "explore": {
-  "checked": "2026-12-15T01:27:43Z",
-  "dark": false,
+  "checked": "2026-12-21T15:01:19Z",
+  "dark": true,
   "light": true,
-  "taken": "2026-12-15T01:27:43Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "extractr": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "marine-sdms": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-12-15T01:27:43Z"
  },
  "marinebon-org": {
-  "checked": "2026-12-07T19:08:22Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-26T12:55:22Z"
  },
  "marinebon-ui": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "marinesensitivity-org": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-11-16T15:38:11Z"
  },
  "msens": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-11-16T15:38:11Z"
  },
  "msens-atlas": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-26T12:55:22Z"
  },
  "msens-docs": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-12-15T01:27:43Z"
  },
  "msens-query": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "msens-stac": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "msens-stac-api": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "msens-workflows": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "obis-hex": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-12-15T01:27:43Z"
  },
  "obisindicators": {
-  "checked": "2026-12-15T01:27:43Z",
-  "dark": false,
+  "checked": "2026-12-21T15:01:19Z",
+  "dark": true,
   "light": true,
-  "taken": "2026-10-19T13:06:06Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "om-atlas": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-26T12:55:22Z"
  },
  "om-erddap": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "om-workflows": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-26T12:55:22Z"
  },
  "places": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
-  "taken": "2026-10-26T12:55:22Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "pollutants": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
   "taken": "2026-10-19T13:06:06Z"
  },
  "seascaper": {
-  "checked": "2026-12-15T01:27:43Z",
-  "dark": false,
+  "checked": "2026-12-21T15:01:19Z",
+  "dark": true,
   "light": true,
-  "taken": "2026-10-19T13:06:06Z"
+  "taken": "2026-12-21T15:01:19Z"
  },
  "stac-sdm": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": true,
   "light": true,
   "taken": "2026-12-07T19:08:22Z"
  },
  "station-explorer": {
-  "checked": "2026-12-15T01:27:43Z",
+  "checked": "2026-12-21T15:01:19Z",
   "dark": false,
   "light": true,
-  "taken": "2026-11-02T15:42:34Z"
+  "taken": "2026-12-21T15:01:19Z"
  }
 }
