@@ -1,16 +1,31 @@
-{{- /* a film as a small card: its poster with a play mark, its title and length, linking to its page.
-       On the front page it sits in the platform band's heading, beside "Ocean metrics for any place". */ -}}
+{{- /* a film as a small card: its poster with a play mark, its title and length. The poster plays the film in a
+       near-full-screen dialog (static/js/video.js), with a link below to the film's page; without JavaScript it is a
+       plain link to that page. On the front page it sits in the platform band's heading. */ -}}
 {{- with . -}}
 {{- $src := partial "video-src.html" . -}}
-<a class="video-card" href="{{ .RelPermalink }}">
-  <span class="video-card__thumb">
+{{- $id := printf "film-modal-%s" .File.ContentBaseName -}}
+<div class="video-card">
+  <a class="video-card__thumb" href="{{ .RelPermalink }}" data-film-modal="{{ $id }}" aria-label="Play the three-minute tour ({{ .Params.duration }})">
     <img src="{{ $src.poster }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
     <span class="video-card__play" aria-hidden="true"><i class="fas fa-play"></i></span>
-    <span class="video-card__len">{{ .Params.duration }}</span>
-  </span>
-  <span class="video-card__text">
+    <span class="video-card__len" aria-hidden="true">{{ .Params.duration }}</span>
+  </a>
+  <a class="video-card__text" href="{{ .RelPermalink }}">
     <span class="video-card__name">Watch the three-minute tour</span>
     <span class="video-card__what">Places, Dashboards, Atlas and Data, with captions and a transcript</span>
-  </span>
-</a>
+  </a>
+</div>
+<dialog class="video-modal" id="{{ $id }}" aria-label="{{ .Title }}">
+  <div class="video-modal__bar">
+    <span class="video-modal__title">{{ .Title }}</span>
+    <button type="button" class="video-modal__close" data-film-close aria-label="Close the video"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  </div>
+  <div class="video-modal__frame">
+    <video controls playsinline preload="none" poster="{{ $src.poster }}">
+      <source src="{{ $src.mp4 }}" type="video/mp4">
+      <track kind="captions" src="{{ $src.vtt }}" srclang="en" label="English" default>
+    </video>
+  </div>
+  <a class="video-modal__page" href="{{ .RelPermalink }}">The video's page: chapters, transcript and links <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</dialog>
 {{- end -}}
